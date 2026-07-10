@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alex Rivera | Dynamic Portfolio Deck</title>
+  <title>Muhammad Zidan Al-Ghifari | Dynamic Portfolio Deck</title>
   
   <!-- Tailwind CSS Play CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -46,27 +46,36 @@
       touch-action: none;
     }
     
-    /* Canva-style slide boundaries inside presentation viewports */
+    /* Presentation boundaries */
     .slide-deck-container {
       perspective: 1200px;
     }
 
-    /* Subtle grid line patterns inspired by Canva grid design systems */
+    /* Subtle grid line patterns */
     .canva-grid {
       background-size: 50px 50px;
       background-image: linear-gradient(to right, rgba(99, 102, 241, 0.03) 1px, transparent 1px),
                         linear-gradient(to bottom, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+    }
+
+    /* Custom internal scroll container for smaller screen responsiveness */
+    .scrollable-content {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .scrollable-content::-webkit-scrollbar {
+      display: none;
     }
   </style>
 </head>
 <body class="bg-brand-dark text-slate-100 h-full relative font-sans antialiased overflow-hidden canva-grid">
 
   <!-- Header / Nav Layout -->
-  <header class="fixed top-0 left-0 w-full z-50 bg-brand-dark/75 backdrop-blur-md border-b border-slate-800/40">
-    <div class="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+  <header class="fixed top-0 left-0 w-full z-50 bg-brand-dark/85 backdrop-blur-md border-b border-slate-800/40">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 h-16 sm:h-20 flex items-center justify-between">
       <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo(0)">
-        <span class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-secondary flex items-center justify-center font-bold text-white tracking-widest text-lg shadow-lg shadow-brand-primary/20">AR</span>
-        <span class="text-sm font-semibold tracking-widest uppercase hidden sm:block">ALEX RIVERA</span>
+        <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-secondary flex items-center justify-center font-bold text-white tracking-widest text-sm sm:text-lg shadow-lg shadow-brand-primary/20">MZA</span>
+        <span class="text-xs sm:text-sm font-semibold tracking-widest uppercase hidden sm:block">M. ZIDAN AL-GHIFARI</span>
       </div>
       
       <!-- Desktop Navigation Links -->
@@ -77,500 +86,613 @@
         <button onclick="navigateTo(3)" class="nav-btn hover:text-white transition-colors duration-300 py-2" data-i18n="nav_contact">Contact</button>
       </nav>
 
-      <!-- Action Button -->
-      <button onclick="navigateTo(3)" class="bg-slate-900 hover:bg-slate-850 text-brand-primary text-xs font-bold tracking-wider uppercase border border-slate-800 hover:border-brand-primary/50 px-5 py-2.5 rounded-xl transition-all duration-300 hover:shadow-md hover:shadow-brand-primary/10" data-i18n="btn_hire">
-        Hire Me
-      </button>
+      <div class="flex items-center space-x-3 sm:space-x-4">
+        <!-- Interactive Language Dropdown -->
+        <div class="relative inline-block text-left" id="lang-switcher-wrapper">
+          <button id="lang-btn" class="flex items-center space-x-1.5 bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-bold tracking-wider uppercase border border-slate-800 hover:border-brand-primary/50 px-2.5 sm:px-3 py-2 rounded-xl transition-all duration-300">
+            <i class="fa-solid fa-globe text-brand-primary text-sm"></i>
+            <span id="current-lang-label" class="hidden sm:inline">EN</span>
+            <i class="fa-solid fa-chevron-down text-[9px] text-slate-500"></i>
+          </button>
+          
+          <div id="lang-dropdown-menu" class="absolute right-0 mt-2 w-36 origin-top-right rounded-xl bg-slate-900/95 border border-slate-800/80 text-slate-300 shadow-2xl focus:outline-none hidden backdrop-blur-md z-[99]">
+            <div class="py-1 px-1 space-y-0.5">
+              <button onclick="setLanguage('en')" class="flex w-full items-center justify-between px-3 py-2 text-xs font-semibold rounded-lg hover:bg-slate-800 hover:text-white transition-colors duration-200">
+                <span>English</span>
+                <span class="text-[9px] text-brand-primary font-mono font-bold tracking-wider">EN</span>
+              </button>
+              <button onclick="setLanguage('id')" class="flex w-full items-center justify-between px-3 py-2 text-xs font-semibold rounded-lg hover:bg-slate-800 hover:text-white transition-colors duration-200">
+                <span>Indonesia</span>
+                <span class="text-[9px] text-brand-secondary font-mono font-bold tracking-wider">ID</span>
+              </button>
+              <button onclick="setLanguage('zh')" class="flex w-full items-center justify-between px-3 py-2 text-xs font-semibold rounded-lg hover:bg-slate-800 hover:text-white transition-colors duration-200">
+                <span>中文</span>
+                <span class="text-[9px] text-brand-accent font-mono font-bold tracking-wider">ZH</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Button -->
+        <button onclick="navigateTo(3)" class="bg-slate-900 hover:bg-slate-855 text-brand-primary text-[10px] sm:text-xs font-bold tracking-wider uppercase border border-slate-800 hover:border-brand-primary/50 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl transition-all duration-300 hover:shadow-md hover:shadow-brand-primary/10" data-i18n="nav_hire">
+          Hire Me
+        </button>
+
+        <!-- Mobile Menu Hamburger Button -->
+        <button id="menu-toggle-btn" class="md:hidden text-slate-400 hover:text-white transition-colors p-2 text-xl focus:outline-none" aria-label="Toggle Navigation Menu">
+          <i id="menu-icon" class="fa-solid fa-bars"></i>
+        </button>
+      </div>
     </div>
   </header>
+
+  <!-- Mobile Navigation Overlay Drawer -->
+  <div id="mobile-menu-overlay" class="fixed inset-0 top-16 z-45 bg-brand-dark/95 backdrop-blur-lg flex-col justify-center items-center space-y-6 text-lg font-bold tracking-widest uppercase text-slate-400 hidden">
+    <button onclick="toggleMobileMenu(); navigateTo(0)" class="mobile-nav-btn text-brand-primary hover:text-white transition-colors" data-i18n="nav_home">Home</button>
+    <button onclick="toggleMobileMenu(); navigateTo(1)" class="mobile-nav-btn hover:text-white transition-colors" data-i18n="nav_about">About</button>
+    <button onclick="toggleMobileMenu(); navigateTo(2)" class="mobile-nav-btn hover:text-white transition-colors" data-i18n="nav_projects">Projects</button>
+    <button onclick="toggleMobileMenu(); navigateTo(3)" class="mobile-nav-btn hover:text-white transition-colors" data-i18n="nav_contact">Contact</button>
+    
+    <!-- Mobile Language Selector Tabs -->
+    <div class="flex items-center space-x-3 border-t border-slate-800/60 pt-6 w-11/12 max-w-xs justify-center uppercase font-mono tracking-widest">
+      <button onclick="setLanguage('en')" class="mobile-lang-tab px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-800 text-slate-400 hover:text-white transition-all">EN</button>
+      <button onclick="setLanguage('id')" class="mobile-lang-tab px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-800 text-slate-400 hover:text-white transition-all">ID</button>
+      <button onclick="setLanguage('zh')" class="mobile-lang-tab px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-800 text-slate-400 hover:text-white transition-all">ZH</button>
+    </div>
+  </div>
 
   <!-- Master Deck Container -->
   <main class="slide-deck-container relative h-full w-full z-10 overflow-hidden">
 
     <!-- SLIDE 1: HERO / HOME SECTION -->
-    <section class="slide-item absolute inset-0 w-full h-full flex items-center justify-center px-6 md:px-12 opacity-100 z-10" style="visibility: visible;">
-      <div class="max-w-7xl w-full grid lg:grid-cols-12 gap-8 items-center pt-16">
-        
-        <!-- Text details -->
-        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-          <div class="reveal-up inline-flex items-center space-x-2.5 bg-brand-primary/10 border border-brand-primary/20 px-4 py-1.5 rounded-full">
-            <span class="w-2 h-2 rounded-full bg-brand-primary animate-ping"></span>
-            <span class="text-xs font-bold tracking-widest uppercase text-brand-primary" data-i18n="hero_badge">Full-Stack Architect</span>
-          </div>
+    <section class="slide-item absolute inset-0 w-full h-full flex items-center justify-center px-4 sm:px-6 md:px-12 opacity-100 z-10" style="visibility: visible;">
+      <!-- scrollable wrapper in case device is ultra-short -->
+      <div class="scrollable-content overflow-y-auto max-h-[80vh] w-full pt-20 sm:pt-24 lg:pt-16 pb-6">
+        <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
-          <h1 class="reveal-up text-4xl sm:text-5xl md:text-7xl font-black text-white leading-tight tracking-tight">
-            <span data-i18n="hero_title_1">Engineering High</span> <br class="hidden sm:block">
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-teal-400 to-brand-secondary" data-i18n="hero_title_2">Performance Webs</span>
-          </h1>
-          
-          <p class="reveal-up text-slate-400 text-sm md:text-lg max-w-xl mx-auto lg:mx-0 font-light leading-relaxed" data-i18n="hero_desc">
-            I craft visually pristine interfaces synced with fast, scale-ready architectures. Converting creative visions into robust pixel-perfect logic.
-          </p>
-          
-          <div class="reveal-up pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-            <button onclick="navigateTo(2)" class="w-full sm:w-auto bg-gradient-to-r from-brand-primary to-emerald-500 text-slate-950 font-bold tracking-wide uppercase text-xs px-8 py-4 rounded-2xl shadow-xl shadow-brand-primary/20 hover:opacity-95 transition-all duration-300 transform hover:-translate-y-0.5">
-              <span data-i18n="hero_btn_portfolio">Explore Portfolio</span> <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
-            </button>
-            <button onclick="navigateTo(1)" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs font-bold tracking-wide uppercase px-8 py-4 rounded-2xl transition-all duration-300" data-i18n="hero_btn_journey">
-              Read My Journey
-            </button>
-          </div>
-        </div>
-
-        <!-- Right Visual Presentation Card -->
-        <div class="lg:col-span-5 hidden lg:flex justify-center relative">
-          <div class="reveal-scale w-80 h-80 rounded-full bg-gradient-to-tr from-brand-primary/10 to-brand-secondary/10 absolute blur-3xl"></div>
-          <div class="reveal-scale relative border border-slate-800 p-8 rounded-3xl bg-slate-900/40 backdrop-blur-sm max-w-md w-full shadow-2xl">
-            <!-- Terminal style interface -->
-            <div class="flex items-center space-x-2 mb-6">
-              <span class="w-3 h-3 rounded-full bg-red-500"></span>
-              <span class="w-3 h-3 rounded-full bg-amber-500"></span>
-              <span class="w-3 h-3 rounded-full bg-green-500"></span>
+          <!-- Left Text details -->
+          <div class="lg:col-span-7 space-y-4 sm:space-y-6 text-center lg:text-left">
+            <div class="reveal-up inline-flex items-center space-x-2.5 bg-brand-primary/10 border border-brand-primary/20 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full">
+              <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-brand-primary animate-ping"></span>
+              <span class="text-[10px] sm:text-xs font-bold tracking-widest uppercase text-brand-primary" data-i18n="hero_badge">Full-Stack Developer</span>
             </div>
-            <pre class="font-mono text-xs text-slate-400 leading-relaxed overflow-x-auto">
+            
+            <h1 class="reveal-up text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black text-white leading-tight tracking-tight">
+              <span data-i18n="hero_title_1">Engineering High</span> <br class="hidden sm:block">
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-teal-400 to-brand-secondary" data-i18n="hero_title_2">Performance Webs</span>
+            </h1>
+            
+            <p class="reveal-up text-slate-400 text-xs sm:text-sm md:text-base lg:text-lg max-w-xl mx-auto lg:mx-0 font-light leading-relaxed" data-i18n="hero_desc">
+              Specializing in bridging creative design and software engineering. I focus on developing aesthetic digital interfaces while ensuring the underlying system architecture is fast, resilient, and scale-ready.
+            </p>
+            
+            <div class="reveal-up pt-2 sm:pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
+              <button onclick="navigateTo(2)" class="w-full sm:w-auto bg-gradient-to-r from-brand-primary to-emerald-500 text-slate-950 font-bold tracking-wide uppercase text-xs px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl shadow-xl shadow-brand-primary/20 hover:opacity-95 transition-all duration-300 transform hover:-translate-y-0.5">
+                <span data-i18n="hero_btn_explore">Explore Portfolio</span> <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+              </button>
+              <button onclick="navigateTo(1)" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs font-bold tracking-wide uppercase px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl transition-all duration-300">
+                <span data-i18n="hero_btn_journey">Read My Journey</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Visual Presentation Card (Terminal UI) -->
+          <div class="lg:col-span-5 hidden lg:flex justify-center relative">
+            <div class="reveal-scale w-72 h-72 rounded-full bg-gradient-to-tr from-brand-primary/10 to-brand-secondary/10 absolute blur-3xl"></div>
+            <div class="reveal-scale relative border border-slate-800 p-6 sm:p-8 rounded-3xl bg-slate-900/40 backdrop-blur-sm max-w-md w-full shadow-2xl">
+              <!-- Terminal style interface -->
+              <div class="flex items-center space-x-2 mb-6">
+                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+              </div>
+              <pre class="font-mono text-[10px] sm:text-xs text-slate-400 leading-relaxed overflow-x-auto">
 <span class="text-brand-secondary">const</span> developer = {
-  name: <span class="text-brand-primary">"Alex Rivera"</span>,
-  stack: [<span class="text-teal-400">"React"</span>, <span class="text-teal-400">"Node.js"</span>, <span class="text-teal-400">"Rust"</span>],
-  focus: <span class="text-teal-400" data-i18n="terminal_focus">"Interactive Performance"</span>,
+  name: <span class="text-brand-primary">"Muhammad Zidan Al-Ghifari"</span>,
+  stack: [<span class="text-teal-400">"React"</span>, <span class="text-teal-400">"Node.js"</span>, <span class="text-teal-400">"MySQL"</span>],
+  focus: <span class="text-teal-400" id="terminal-focus">"Interactive Performance"</span>,
   ready: <span class="text-brand-accent">true</span>
 };
 
-<span class="text-slate-500" data-i18n="terminal_comment">// Booting core animations...</span>
+<span class="text-slate-500" id="terminal-comment">// Booting core animations...</span>
 developer.initializeSystems();</pre>
+            </div>
           </div>
+          
         </div>
-        
       </div>
     </section>
 
     <!-- SLIDE 2: ABOUT SECTION with Portrait Image -->
-    <section class="slide-item absolute inset-0 w-full h-full flex items-center justify-center px-6 md:px-12 opacity-0 z-0" style="visibility: hidden;">
-      <div class="max-w-7xl w-full grid lg:grid-cols-12 gap-12 items-center pt-10">
-        
-        <!-- Left Column: Portrait Hero Image of Professional -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="relative group max-w-sm w-full">
-            <!-- Background floating aura block -->
-            <div class="reveal-scale absolute -inset-1.5 bg-gradient-to-r from-brand-primary to-brand-secondary rounded-2xl blur opacity-30 group-hover:opacity-45 transition duration-500"></div>
-            
-            <!-- Main Portrait Frame Container -->
-            <div class="reveal-scale relative bg-slate-950 p-3 rounded-2xl border border-slate-800 overflow-hidden">
-              <img 
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop" 
-                alt="Alex Rivera Portrait" 
-                class="w-full h-[320px] md:h-[400px] object-cover rounded-xl grayscale group-hover:grayscale-0 transition-all duration-700 ease-in-out scale-100 group-hover:scale-[1.03]"
-                onerror="this.onerror=null; this.src='https://placehold.co/600x800/0f172a/10b981?text=Creative+Professional';"
-              />
-              <!-- Embedded Tech Overlay badge -->
-              <div class="absolute bottom-6 left-6 right-6 bg-slate-950/80 backdrop-blur-md border border-slate-800/80 px-4 py-3 rounded-xl flex items-center justify-between">
-                <div>
-                  <h4 class="text-xs font-bold tracking-wider text-white">A. Rivera</h4>
-                  <p class="text-[10px] text-slate-400 mt-0.5">San Francisco, CA</p>
-                </div>
-                <div class="flex items-center space-x-1.5 bg-brand-primary/20 border border-brand-primary/30 px-2.5 py-1 rounded-lg">
-                  <span class="w-1.5 h-1.5 rounded-full bg-brand-primary animate-pulse"></span>
-                  <span class="text-[10px] font-bold text-brand-primary uppercase tracking-widest" data-i18n="about_status">Active</span>
+    <section class="slide-item absolute inset-0 w-full h-full flex items-center justify-center px-4 sm:px-6 md:px-12 opacity-0 z-0" style="visibility: hidden;">
+      <div class="scrollable-content overflow-y-auto max-h-[80vh] w-full pt-20 sm:pt-24 lg:pt-16 pb-6">
+        <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          
+          <!-- Left Column: Portrait Hero Image of Professional -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative group max-w-xs sm:max-w-sm w-full">
+              <!-- Background floating aura block -->
+              <div class="reveal-scale absolute -inset-1.5 bg-gradient-to-r from-brand-primary to-brand-secondary rounded-2xl blur opacity-30 group-hover:opacity-45 transition duration-500"></div>
+              
+              <!-- Main Portrait Frame Container -->
+              <div class="reveal-scale relative bg-slate-950 p-2 sm:p-3 rounded-2xl border border-slate-800 overflow-hidden">
+                <img 
+                  src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=600&auto=format&fit=crop" 
+                  alt="Muhammad Zidan Al-Ghifari Portrait" 
+                  class="w-full h-[220px] sm:h-[300px] lg:h-[350px] xl:h-[400px] object-cover rounded-xl grayscale group-hover:grayscale-0 transition-all duration-700 ease-in-out scale-100 group-hover:scale-[1.03]"
+                  onerror="this.onerror=null; this.src='https://placehold.co/600x800/0f172a/10b981?text=Creative+Professional';"
+                />
+                <!-- Embedded Tech Overlay badge -->
+                <div class="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 bg-slate-950/80 backdrop-blur-md border border-slate-800/80 px-3 sm:px-4 py-2 sm:py-3 rounded-xl flex items-center justify-between">
+                  <div>
+                    <h4 class="text-[10px] sm:text-xs font-bold tracking-wider text-white font-mono">M. Zidan Al-Ghifari</h4>
+                    <p class="text-[8px] sm:text-[10px] text-slate-400 mt-0.5">East Java, Indonesia</p>
+                  </div>
+                  <div class="flex items-center space-x-1.5 bg-brand-primary/20 border border-brand-primary/30 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg">
+                    <span class="w-1 sm:w-1.5 h-1 sm:h-1.5 rounded-full bg-brand-primary animate-pulse"></span>
+                    <span class="text-[8px] sm:text-[10px] font-bold text-brand-primary uppercase tracking-widest font-mono" data-i18n="about_badge">Active</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Right Column: Personal Story, Interactive Stats -->
-        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-          <h2 class="reveal-up text-3xl md:text-5xl font-black text-white leading-tight">
-            <span data-i18n="about_title_1">Bridging Art &</span> <span class="text-brand-primary" data-i18n="about_title_2">Complex Engineering</span>
-          </h2>
-          
-          <p class="reveal-up text-slate-400 text-sm md:text-base leading-relaxed" data-i18n="about_desc">
-            I'm Alex Rivera. Over the past five years, I have engineered fluid digital interfaces using custom WebGL models, precise CSS systems, and high-fidelity runtime performance tools. My focus is writing clean codebase structures that deliver fast results.
-          </p>
+          <!-- Right Column: Personal Story, Interactive Stats -->
+          <div class="lg:col-span-7 space-y-4 sm:space-y-6 text-center lg:text-left">
+            <h2 class="reveal-up text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white leading-tight">
+              <span data-i18n="about_title_1">Bridging Art &</span> <span class="text-brand-primary" data-i18n="about_title_2">Complex Engineering</span>
+            </h2>
+            
+            <p class="reveal-up text-slate-400 text-xs sm:text-sm md:text-base leading-relaxed" data-i18n="about_desc">
+              Hello, I'm Muhammad Zidan Al-Ghifari, an Informatics Engineering student at Universitas Muhammadiyah Malang entering my 3rd semester. I specialize in developing software solutions, combining logical databases with interactive, user-focused digital aesthetics.
+            </p>
 
-          <!-- Interactive Dashboard Stats grid -->
-          <div class="reveal-up grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
-            <div class="p-4 bg-slate-900/60 border border-slate-800/80 rounded-2xl">
-              <h3 class="text-2xl font-black text-white">5+</h3>
-              <p class="text-[10px] font-mono tracking-widest text-slate-500 uppercase mt-1" data-i18n="stats_years">Years Coding</p>
+            <!-- Interactive Dashboard Stats grid -->
+            <div class="reveal-up grid grid-cols-3 gap-3 sm:gap-4 pt-1 sm:pt-2">
+              <div class="p-3 sm:p-4 bg-slate-900/60 border border-slate-800/80 rounded-2xl">
+                <h3 class="text-lg sm:text-xl md:text-2xl font-black text-white" data-i18n="about_stat_years_title">2+</h3>
+                <p class="text-[8px] sm:text-[10px] font-mono tracking-widest text-slate-500 uppercase mt-1" data-i18n="about_stat_years_label">Years Coding</p>
+              </div>
+              <div class="p-3 sm:p-4 bg-slate-900/60 border border-slate-800/80 rounded-2xl">
+                <h3 class="text-lg sm:text-xl md:text-2xl font-black text-white" data-i18n="about_stat_projects_title">15+</h3>
+                <p class="text-[8px] sm:text-[10px] font-mono tracking-widest text-slate-500 uppercase mt-1" data-i18n="about_stat_projects_label">Projects Built</p>
+              </div>
+              <div class="p-3 sm:p-4 bg-slate-900/60 border border-slate-800/80 rounded-2xl">
+                <h3 class="text-lg sm:text-xl md:text-2xl font-black text-brand-primary" data-i18n="about_stat_commit_title">100%</h3>
+                <p class="text-[8px] sm:text-[10px] font-mono tracking-widest text-slate-500 uppercase mt-1" data-i18n="about_stat_commit_label">Commitment</p>
+              </div>
             </div>
-            <div class="p-4 bg-slate-900/60 border border-slate-800/80 rounded-2xl">
-              <h3 class="text-2xl font-black text-white">40+</h3>
-              <p class="text-[10px] font-mono tracking-widest text-slate-500 uppercase mt-1" data-i18n="stats_clients">Clients Served</p>
-            </div>
-            <div class="p-4 bg-slate-900/60 border border-slate-800/80 rounded-2xl col-span-2 sm:col-span-1">
-              <h3 class="text-2xl font-black text-brand-primary">100%</h3>
-              <p class="text-[10px] font-mono tracking-widest text-slate-500 uppercase mt-1" data-i18n="stats_satisfaction">Satisfaction</p>
+
+            <!-- Quick interactive skill indicators -->
+            <div class="reveal-up space-y-2 sm:space-y-3 pt-1 sm:pt-2">
+              <span class="text-[8px] sm:text-[10px] font-mono tracking-widest text-slate-500 uppercase block" data-i18n="about_domains_title">Expertise Domains</span>
+              <div class="flex flex-wrap justify-center lg:justify-start gap-1.5 sm:gap-2">
+                <span class="bg-slate-900 border border-slate-800 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-semibold text-slate-300" data-i18n="about_dom_1">TypeScript & JavaScript</span>
+                <span class="bg-slate-900 border border-slate-800 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-semibold text-slate-300" data-i18n="about_dom_2">React & Next.js</span>
+                <span class="bg-slate-900 border border-slate-800 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-semibold text-slate-300" data-i18n="about_dom_3">MySQL & Node.js API Design</span>
+                <span class="bg-slate-900 border border-slate-800 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-semibold text-slate-300" data-i18n="about_dom_4">Tailwind Design Architecture</span>
+              </div>
             </div>
           </div>
 
-          <!-- Quick interactive skill indicators -->
-          <div class="reveal-up space-y-3 pt-2">
-            <span class="text-[10px] font-mono tracking-widest text-slate-500 uppercase block" data-i18n="about_domain">Expertise Domains</span>
-            <div class="flex flex-wrap justify-center lg:justify-start gap-2">
-              <span class="bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300">TypeScript & ESNext</span>
-              <span class="bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300">React & Next.js</span>
-              <span class="bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300">Tailwind Design Architecture</span>
-              <span class="bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300">WebGL & Animations</span>
-            </div>
-          </div>
         </div>
-
       </div>
     </section>
 
     <!-- SLIDE 3: PROJECTS GRID SECTION -->
-    <section class="slide-item absolute inset-0 w-full h-full flex items-center justify-center px-6 md:px-12 opacity-0 z-0" style="visibility: hidden;">
-      <div class="max-w-7xl w-full space-y-8 pt-12">
-        
-        <div class="reveal-up text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <span class="text-xs font-bold text-brand-primary tracking-widest uppercase" data-i18n="projects_badge">My Works</span>
-            <h2 class="text-3xl md:text-5xl font-black text-white mt-1" data-i18n="projects_title">Selected Systems</h2>
-          </div>
-          <p class="text-slate-400 text-xs md:text-sm max-w-sm" data-i18n="projects_subtitle">
-            Each project undergoes strict code audit processes to guarantee speed and ease of scaling.
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <section class="slide-item absolute inset-0 w-full h-full flex items-center justify-center px-4 sm:px-6 md:px-12 opacity-0 z-0" style="visibility: hidden;">
+      <div class="scrollable-content overflow-y-auto max-h-[80vh] w-full pt-20 sm:pt-24 lg:pt-16 pb-6">
+        <div class="max-w-7xl mx-auto space-y-6 sm:space-y-8">
           
-          <!-- Card 1 -->
-          <div class="reveal-scale group bg-slate-900/40 backdrop-blur-sm border border-slate-800 hover:border-brand-primary/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-brand-primary/10 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div class="w-12 h-12 bg-brand-primary/15 rounded-xl flex items-center justify-center text-brand-primary text-xl mb-6 group-hover:scale-105 transition-transform">
-              <i class="fa-solid fa-cloud-bolt"></i>
+          <div class="reveal-up text-center lg:text-left flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4">
+            <div>
+              <span class="text-[10px] sm:text-xs font-bold text-brand-primary tracking-widest uppercase font-mono" data-i18n="projects_badge">My Works</span>
+              <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white mt-1" data-i18n="projects_title">Selected Systems</h2>
             </div>
-            <h3 class="text-lg font-bold text-white mb-2" data-i18n="proj1_title">CloudOps Telemetry</h3>
-            <p class="text-slate-400 text-xs leading-relaxed mb-6" data-i18n="proj1_desc">Real-time performance instrumentation tracking over 5 million daily events efficiently.</p>
-            <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-400">
-              <span class="bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">React</span>
-              <span class="bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">Tailwind</span>
-              <span class="bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">WebSockets</span>
-            </div>
+            <p class="text-slate-400 text-xs sm:text-sm max-w-sm mx-auto lg:mx-0" data-i18n="projects_desc">
+              Each platform undergoes rigorous architectural checks to guarantee speed, elegant data flows, and infinite scalability.
+            </p>
           </div>
 
-          <!-- Card 2 -->
-          <div class="reveal-scale group bg-slate-900/40 backdrop-blur-sm border border-slate-800 hover:border-brand-secondary/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-brand-secondary/10 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div class="w-12 h-12 bg-brand-secondary/15 rounded-xl flex items-center justify-center text-brand-secondary text-xl mb-6 group-hover:scale-105 transition-transform">
-              <i class="fa-solid fa-globe"></i>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            
+            <!-- Card 1 -->
+            <div class="reveal-scale group bg-slate-900/40 backdrop-blur-sm border border-slate-800 hover:border-brand-primary/50 rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-20 h-20 bg-gradient-to-bl from-brand-primary/10 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div class="w-10 h-10 sm:w-12 sm:h-12 bg-brand-primary/15 rounded-xl flex items-center justify-center text-brand-primary text-lg sm:text-xl mb-4 sm:mb-6 group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white mb-2 font-mono" data-i18n="proj_1_title">Smart Campus Portal</h3>
+              <p class="text-slate-400 text-xs leading-relaxed mb-4 sm:mb-6 font-light" data-i18n="proj_1_desc">Academic management platform for Informatics students, supporting instant grade registration, schedules, and active student databases.</p>
+              <div class="flex flex-wrap gap-1.5 text-[9px] sm:text-[10px] font-mono text-slate-400">
+                <span class="bg-slate-950 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md border border-slate-800">React</span>
+                <span class="bg-slate-950 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md border border-slate-800">MySQL</span>
+                <span class="bg-slate-950 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md border border-slate-800">Next.js</span>
+              </div>
             </div>
-            <h3 class="text-lg font-bold text-white mb-2" data-i18n="proj2_title">Nexus Engine</h3>
-            <p class="text-slate-400 text-xs leading-relaxed mb-6" data-i18n="proj2_desc">Autonomous web scraper feeding analytical pipelines optimized for large data dumps.</p>
-            <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-400">
-              <span class="bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">Node.js</span>
-              <span class="bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">TypeScript</span>
-              <span class="bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">MongoDB</span>
+
+            <!-- Card 2 -->
+            <div class="reveal-scale group bg-slate-900/40 backdrop-blur-sm border border-slate-800 hover:border-brand-secondary/50 rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-20 h-20 bg-gradient-to-bl from-brand-secondary/10 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div class="w-10 h-10 sm:w-12 sm:h-12 bg-brand-secondary/15 rounded-xl flex items-center justify-center text-brand-secondary text-lg sm:text-xl mb-4 sm:mb-6 group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-certificate"></i>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white mb-2 font-mono" data-i18n="proj_2_title">E-Sertifikat Engine</h3>
+              <p class="text-slate-400 text-xs leading-relaxed mb-4 sm:mb-6 font-light" data-i18n="proj_2_desc">Auto-generation pipeline creating PDF certificates from webinar registration records, processing over thousands of records inside seconds.</p>
+              <div class="flex flex-wrap gap-1.5 text-[9px] sm:text-[10px] font-mono text-slate-400">
+                <span class="bg-slate-950 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md border border-slate-800">Node.js</span>
+                <span class="bg-slate-950 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md border border-slate-800">TypeScript</span>
+                <span class="bg-slate-950 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md border border-slate-800">PDFKit</span>
+              </div>
             </div>
+
+            <!-- Card 3 -->
+            <div class="reveal-scale group bg-slate-900/40 backdrop-blur-sm border border-slate-800 hover:border-brand-primary/50 rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden md:col-span-2 lg:col-span-1">
+              <div class="absolute top-0 right-0 w-20 h-20 bg-gradient-to-bl from-brand-primary/10 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div class="w-10 h-10 sm:w-12 sm:h-12 bg-brand-primary/15 rounded-xl flex items-center justify-center text-brand-primary text-lg sm:text-xl mb-4 sm:mb-6 group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white mb-2 font-mono" data-i18n="proj_3_title">AgroTech Dashboard</h3>
+              <p class="text-slate-400 text-xs leading-relaxed mb-4 sm:mb-6 font-light" data-i18n="proj_3_desc">Real-time agricultural IoT visualization interface designed to track and graph soil humidity, ambient heat, and water pumps status.</p>
+              <div class="flex flex-wrap gap-1.5 text-[9px] sm:text-[10px] font-mono text-slate-400">
+                <span class="bg-slate-950 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md border border-slate-800">React</span>
+                <span class="bg-slate-950 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md border border-slate-800">Chart.js</span>
+                <span class="bg-slate-950 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md border border-slate-800">MQTT</span>
+              </div>
+            </div>
+
           </div>
 
-          <!-- Card 3 -->
-          <div class="reveal-scale group bg-slate-900/40 backdrop-blur-sm border border-slate-800 hover:border-brand-primary/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden md:col-span-2 lg:col-span-1">
-            <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-brand-primary/10 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div class="w-12 h-12 bg-brand-primary/15 rounded-xl flex items-center justify-center text-brand-primary text-xl mb-6 group-hover:scale-105 transition-transform">
-              <i class="fa-solid fa-vector-square"></i>
-            </div>
-            <h3 class="text-lg font-bold text-white mb-2" data-i18n="proj3_title">Studio Motion</h3>
-            <p class="text-slate-400 text-xs leading-relaxed mb-6" data-i18n="proj3_desc">Design studio system leveraging custom animation timers and coordinate plotting.</p>
-            <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-400">
-              <span class="bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">Vue 3</span>
-              <span class="bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">AnimeJS</span>
-              <span class="bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">CSS Grid</span>
-            </div>
+          <div class="reveal-up text-center pt-2 sm:pt-4">
+            <button onclick="navigateTo(3)" class="inline-flex items-center space-x-2 text-[10px] sm:text-xs font-bold tracking-widest uppercase text-brand-primary hover:text-white transition-colors duration-300 font-mono">
+              <span data-i18n="projects_footer">Want custom projects built? Get in touch</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </button>
           </div>
 
         </div>
-
-        <div class="reveal-up text-center pt-4">
-          <button onclick="navigateTo(3)" class="inline-flex items-center space-x-2 text-xs font-bold tracking-widest uppercase text-brand-primary hover:text-white transition-colors duration-300">
-            <span data-i18n="projects_footer">Want custom projects built? Get in touch</span>
-            <i class="fa-solid fa-arrow-right text-[10px]"></i>
-          </button>
-        </div>
-
       </div>
     </section>
 
     <!-- SLIDE 4: CONTACT / INQUIRY SECTION -->
-    <section class="slide-item absolute inset-0 w-full h-full flex items-center justify-center px-6 md:px-12 opacity-0 z-0" style="visibility: hidden;">
-      <div class="max-w-xl w-full space-y-8 pt-10">
-        
-        <div class="reveal-up text-center space-y-2">
-          <span class="text-xs font-bold text-brand-primary tracking-widest uppercase" data-i18n="contact_badge">Get in touch</span>
-          <h2 class="text-3xl md:text-5xl font-black text-white" data-i18n="contact_title">Let's Create Together</h2>
-          <p class="text-slate-400 text-xs md:text-sm max-w-sm mx-auto" data-i18n="contact_subtitle">
-            Drop your project details below. I typically respond to active project pitches within one business day.
-          </p>
+    <section class="slide-item absolute inset-0 w-full h-full flex items-center justify-center px-4 sm:px-6 md:px-12 opacity-0 z-0" style="visibility: hidden;">
+      <div class="scrollable-content overflow-y-auto max-h-[80vh] w-full pt-20 sm:pt-24 lg:pt-16 pb-6">
+        <div class="max-w-xl mx-auto space-y-6 sm:space-y-8">
+          
+          <div class="reveal-up text-center space-y-2">
+            <span class="text-[10px] sm:text-xs font-bold text-brand-primary tracking-widest uppercase font-mono" data-i18n="contact_badge">Get in touch</span>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white" data-i18n="contact_title">Let's Create Together</h2>
+            <p class="text-slate-400 text-xs sm:text-sm max-w-sm mx-auto font-light" data-i18n="contact_desc">
+              Drop your project details below. I typically respond to active project pitches within one business day.
+            </p>
+          </div>
+
+          <!-- Fully validated contact structure -->
+          <form id="contact-form" class="reveal-scale space-y-4 text-left">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[8px] sm:text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="contact_label_name">Name</label>
+                <input 
+                  type="text" 
+                  id="name" 
+                  required 
+                  class="w-full bg-slate-950/80 border border-slate-800 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary rounded-xl px-4 py-3 text-xs text-slate-200 placeholder-slate-700 outline-none transition-colors" 
+                  placeholder="Alex Carter"
+                  data-i18n-placeholder="contact_placeholder_name"
+                >
+              </div>
+              <div>
+                <label class="block text-[8px] sm:text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="contact_label_email">Email</label>
+                <input 
+                  type="email" 
+                  id="email" 
+                  required 
+                  class="w-full bg-slate-950/80 border border-slate-800 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary rounded-xl px-4 py-3 text-xs text-slate-200 placeholder-slate-700 outline-none transition-colors" 
+                  placeholder="alex@nexus.com"
+                  data-i18n-placeholder="contact_placeholder_email"
+                >
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[8px] sm:text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="contact_label_message">Your Message</label>
+              <textarea 
+                id="message" 
+                required 
+                rows="4" 
+                class="w-full bg-slate-950/80 border border-slate-800 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary rounded-xl px-4 py-3 text-xs text-slate-200 placeholder-slate-700 outline-none transition-colors resize-none" 
+                placeholder="Tell me about your product requirements..."
+                data-i18n-placeholder="contact_placeholder_msg"
+              ></textarea>
+            </div>
+
+            <button 
+              type="submit" 
+              class="w-full bg-gradient-to-r from-brand-primary to-emerald-500 text-slate-950 font-black py-3.5 sm:py-4 rounded-xl shadow-lg shadow-brand-primary/10 hover:opacity-95 transition-opacity text-xs tracking-wider uppercase flex items-center justify-center font-mono"
+            >
+              <span data-i18n="contact_btn_send">Send Inquiry</span> <i class="fa-solid fa-paper-plane ml-2 text-[10px]"></i>
+            </button>
+          </form>
+
         </div>
-
-        <!-- Fully validated contact structure -->
-        <form id="contact-form" class="reveal-scale space-y-4 text-left">
-          <div class="grid grid-cols-2 gap-4">
-            <div>
-              <label class="block text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="form_label_name">Name</label>
-              <input 
-                type="text" 
-                id="name" 
-                required 
-                class="w-full bg-slate-950/80 border border-slate-800 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary rounded-xl px-4 py-3 text-xs text-slate-200 placeholder-slate-700 outline-none transition-colors" 
-                placeholder="Alex Carter"
-              >
-            </div>
-            <div>
-              <label class="block text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="form_label_email">Email</label>
-              <input 
-                type="type" 
-                id="email" 
-                required 
-                class="w-full bg-slate-950/80 border border-slate-800 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary rounded-xl px-4 py-3 text-xs text-slate-200 placeholder-slate-700 outline-none transition-colors" 
-                placeholder="alex@nexus.com"
-              >
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="form_label_message">Your Message</label>
-            <textarea 
-              id="message" 
-              required 
-              rows="4" 
-              class="w-full bg-slate-950/80 border border-slate-800 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary rounded-xl px-4 py-3 text-xs text-slate-200 placeholder-slate-700 outline-none transition-colors resize-none" 
-              placeholder="Tell me about your product requirements..."
-              data-i18n="form_placeholder_message"
-            ></textarea>
-          </div>
-
-          <button 
-            type="submit" 
-            class="w-full bg-gradient-to-r from-brand-primary to-emerald-500 text-slate-950 font-black py-4 rounded-xl shadow-lg shadow-brand-primary/10 hover:opacity-95 transition-opacity text-xs tracking-wider uppercase"
-          >
-            <span data-i18n="form_btn_submit">Send Inquiry</span> <i class="fa-solid fa-paper-plane ml-2 text-[10px]"></i>
-          </button>
-        </form>
-
       </div>
     </section>
 
   </main>
 
-  <!-- Floating Premium Language Switcher (Pill Style) -->
-  <div class="fixed bottom-6 right-6 z-50 bg-slate-900/85 backdrop-blur-md border border-slate-800/80 px-2.5 py-2 rounded-2xl flex items-center space-x-1 shadow-2xl shadow-brand-primary/5">
-    <button onclick="changeLanguage('id')" data-lang="id" class="lang-btn px-3 py-1.5 text-[11px] font-bold tracking-wider rounded-xl border border-transparent transition-all duration-300 text-slate-400 hover:text-white">
-      ID
-    </button>
-    <button onclick="changeLanguage('en')" data-lang="en" class="lang-btn px-3 py-1.5 text-[11px] font-bold tracking-wider rounded-xl border border-brand-primary/30 bg-brand-primary/20 text-brand-primary transition-all duration-300">
-      EN
-    </button>
-    <button onclick="changeLanguage('zh')" data-lang="zh" class="lang-btn px-3 py-1.5 text-[11px] font-bold tracking-wider rounded-xl border border-transparent transition-all duration-300 text-slate-400 hover:text-white">
-      中文
-    </button>
-  </div>
-
-  <!-- Floating Toast Notification Feedback (Eliminates Browser Alerts) -->
+  <!-- Floating Toast Notification Feedback (For alert protection layout standard) -->
   <div 
     id="toast-notification" 
-    class="fixed top-6 right-6 z-[9999] bg-slate-900 border border-brand-primary p-4 rounded-xl shadow-2xl flex items-center space-x-3 transform translate-y-[-150%] opacity-0 pointer-events-none transition-all duration-300"
+    class="fixed top-6 right-6 z-[9999] bg-slate-900 border border-brand-primary p-4 rounded-xl shadow-2xl flex items-center space-x-3 transform translate-y-[-150%] opacity-0 pointer-events-none transition-all duration-300 max-w-[90vw] sm:max-w-md"
   >
-    <div class="w-8 h-8 rounded-full bg-brand-primary/15 flex items-center justify-center text-brand-primary">
+    <div class="w-8 h-8 rounded-full bg-brand-primary/15 flex items-center justify-center text-brand-primary shrink-0">
       <i class="fa-solid fa-circle-check"></i>
     </div>
     <div>
-      <h5 class="text-xs font-bold text-white" data-i18n="toast_title">Message Dispatched!</h5>
-      <p class="text-[10px] text-slate-400 mt-0.5" data-i18n="toast_body">Alex will review your project info shortly.</p>
+      <h5 class="text-xs font-bold text-white font-mono" data-i18n="toast_title">Message Dispatched!</h5>
+      <p class="text-[10px] text-slate-400 mt-0.5 font-light" data-i18n="toast_desc">Zidan will review your project info shortly.</p>
     </div>
   </div>
 
   <script>
-    let currentIndex = 0;
-    const totalSections = 4;
-    let isAnimating = false;
-    let currentLang = 'en';
-
-    const sections = document.querySelectorAll('.slide-item');
-    const navButtons = document.querySelectorAll('.nav-btn');
-    const toastNotification = document.getElementById('toast-notification');
-    const indicatorText = document.getElementById('slide-index-indicator');
-
+    // Global Translation Dictionary
     const translations = {
       en: {
         nav_home: "Home",
         nav_about: "About",
         nav_projects: "Projects",
         nav_contact: "Contact",
-        btn_hire: "Hire Me",
-        hero_badge: "Full-Stack Architect",
+        nav_hire: "Hire Me",
+        hero_badge: "Full-Stack Developer",
         hero_title_1: "Engineering High",
         hero_title_2: "Performance Webs",
-        hero_desc: "I craft visually pristine interfaces synced with fast, scale-ready architectures. Converting creative visions into robust pixel-perfect logic.",
-        hero_btn_portfolio: "Explore Portfolio",
+        hero_desc: "Specializing in bridging creative design and software engineering. I focus on developing aesthetic digital interfaces while ensuring the underlying system architecture is fast, resilient, and scale-ready.",
+        hero_btn_explore: "Explore Portfolio",
         hero_btn_journey: "Read My Journey",
-        terminal_focus: "Interactive Performance",
-        terminal_comment: "// Booting core animations...",
-        about_status: "Active",
+        hero_terminal_focus: "Interactive Performance",
+        hero_terminal_comment: "// Booting core animations...",
+        about_badge: "Active",
         about_title_1: "Bridging Art &",
         about_title_2: "Complex Engineering",
-        about_desc: "I'm Alex Rivera. Over the past five years, I have engineered fluid digital interfaces using custom WebGL models, precise CSS systems, and high-fidelity runtime performance tools. My focus is writing clean codebase structures that deliver fast results.",
-        stats_years: "Years Coding",
-        stats_clients: "Clients Served",
-        stats_satisfaction: "Satisfaction",
-        about_domain: "Expertise Domains",
+        about_desc: "Hello, I'm Muhammad Zidan Al-Ghifari, an Informatics Engineering student at Universitas Muhammadiyah Malang entering my 3rd semester. I specialize in developing software solutions, combining logical databases with interactive, user-focused digital aesthetics.",
+        about_stat_years_title: "2+",
+        about_stat_years_label: "Years Coding",
+        about_stat_projects_title: "15+",
+        about_stat_projects_label: "Projects Built",
+        about_stat_commit_title: "100%",
+        about_stat_commit_label: "Commitment",
+        about_domains_title: "Expertise Domains",
+        about_dom_1: "TypeScript & JavaScript",
+        about_dom_2: "React & Next.js",
+        about_dom_3: "MySQL & Node.js API Design",
+        about_dom_4: "Tailwind Design Architecture",
         projects_badge: "My Works",
         projects_title: "Selected Systems",
-        projects_subtitle: "Each project undergoes strict code audit processes to guarantee speed and ease of scaling.",
-        proj1_title: "CloudOps Telemetry",
-        proj1_desc: "Real-time performance instrumentation tracking over 5 million daily events efficiently.",
-        proj2_title: "Nexus Engine",
-        proj2_desc: "Autonomous web scraper feeding analytical pipelines optimized for large data dumps.",
-        proj3_title: "Studio Motion",
-        proj3_desc: "Design studio system leveraging custom animation timers and coordinate plotting.",
+        projects_desc: "Each platform undergoes rigorous architectural checks to guarantee speed, elegant data flows, and infinite scalability.",
+        proj_1_title: "Smart Campus Portal",
+        proj_1_desc: "Academic management platform for Informatics students, supporting instant grade registration, schedules, and active student databases.",
+        proj_2_title: "E-Sertifikat Engine",
+        proj_2_desc: "Auto-generation pipeline creating PDF certificates from webinar registration records, processing over thousands of records inside seconds.",
+        proj_3_title: "AgroTech Dashboard",
+        proj_3_desc: "Real-time agricultural IoT visualization interface designed to track and graph soil humidity, ambient heat, and water pumps status.",
         projects_footer: "Want custom projects built? Get in touch",
         contact_badge: "Get in touch",
         contact_title: "Let's Create Together",
-        contact_subtitle: "Drop your project details below. I typically respond to active project pitches within one business day.",
-        form_label_name: "Name",
-        form_label_email: "Email",
-        form_label_message: "Your Message",
-        form_placeholder_message: "Tell me about your product requirements...",
-        form_btn_submit: "Send Inquiry",
+        contact_desc: "Drop your project details below. I typically respond to active project pitches within one business day.",
+        contact_label_name: "Name",
+        contact_label_email: "Email",
+        contact_label_message: "Your Message",
+        contact_placeholder_name: "Alex Carter",
+        contact_placeholder_email: "alex@nexus.com",
+        contact_placeholder_msg: "Tell me about your product requirements...",
+        contact_btn_send: "Send Inquiry",
         toast_title: "Message Dispatched!",
-        toast_body: "Alex will review your project info shortly."
+        toast_desc: "Zidan will review your project info shortly."
       },
       id: {
         nav_home: "Beranda",
         nav_about: "Tentang",
         nav_projects: "Proyek",
         nav_contact: "Kontak",
-        btn_hire: "Hubungi Saya",
-        hero_badge: "Arsitek Full-Stack",
-        hero_title_1: "Membangun Web",
+        nav_hire: "Hubungi Saya",
+        hero_badge: "Pengembang Full-Stack",
+        hero_title_1: "Merancang Web",
         hero_title_2: "Berkinerja Tinggi",
-        hero_desc: "Saya merancang antarmuka visual murni yang terintegrasi dengan arsitektur cepat dan siap pakai. Mengubah visi kreatif menjadi logika pixel-perfect yang tangguh.",
-        hero_btn_portfolio: "Jelajahi Portofolio",
+        hero_desc: "Spesialisasi dalam menjembatani desain kreatif dan rekayasa perangkat lunak. Saya fokus mengembangkan antarmuka digital yang estetis sembari memastikan arsitektur sistem di baliknya cepat, tangguh, dan siap berkembang.",
+        hero_btn_explore: "Jelajahi Portofolio",
         hero_btn_journey: "Baca Perjalanan Saya",
-        terminal_focus: "Performa Interaktif",
-        terminal_comment: "// Memulai animasi inti...",
-        about_status: "Aktif",
-        about_title_1: "Menjembatani Seni &",
+        hero_terminal_focus: "Kinerja Interaktif",
+        hero_terminal_comment: "// Menjalankan animasi inti...",
+        about_badge: "Aktif",
+        about_title_1: "Menghubungkan Seni &",
         about_title_2: "Rekayasa Kompleks",
-        about_desc: "Saya Alex Rivera. Selama lima tahun terakhir, saya telah merancang antarmuka digital yang fleksibel menggunakan model WebGL kustom, sistem CSS yang presisi, dan instrumen performa runtime fidelitas tinggi. Fokus saya adalah menulis struktur kode yang bersih untuk hasil yang cepat.",
-        stats_years: "Tahun Coding",
-        stats_clients: "Klien Terlayani",
-        stats_satisfaction: "Kepuasan Klien",
-        about_domain: "Domain Keahlian",
+        about_desc: "Halo, saya Muhammad Zidan Al-Ghifari, mahasiswa Teknik Informatika di Universitas Muhammadiyah Malang yang memasuki semester ke-3. Saya berspesialisasi dalam mengembangkan solusi perangkat lunak, memadukan basis data logis dengan estetika digital interaktif yang berfokus pada pengguna.",
+        about_stat_years_title: "2+",
+        about_stat_years_label: "Tahun Coding",
+        about_stat_projects_title: "15+",
+        about_stat_projects_label: "Proyek Selesai",
+        about_stat_commit_title: "100%",
+        about_stat_commit_label: "Komitmen",
+        about_domains_title: "Domain Keahlian",
+        about_dom_1: "TypeScript & JavaScript",
+        about_dom_2: "React & Next.js",
+        about_dom_3: "MySQL & API Node.js",
+        about_dom_4: "Arsitektur Desain Tailwind",
         projects_badge: "Karya Saya",
         projects_title: "Sistem Terpilih",
-        projects_subtitle: "Setiap proyek melewati audit kode yang ketat untuk menjamin kecepatan tinggi dan kemudahan pengembangan.",
-        proj1_title: "Telemetri CloudOps",
-        proj1_desc: "Instrumentasi kinerja real-time melacak lebih dari 5 juta metrik harian secara efisien.",
-        proj2_title: "Mesin Nexus",
-        proj2_desc: "Pengeruk web otonom yang menyuplai pipeline analitis yang optimal untuk tumpukan data besar.",
-        proj3_title: "Studio Motion",
-        proj3_desc: "Sistem studio desain yang memanfaatkan pengatur waktu animasi khusus dan plotting koordinat.",
+        projects_desc: "Setiap platform melalui pemeriksaan arsitektur yang ketat untuk menjamin kecepatan, aliran data yang elegan, dan skalabilitas tanpa batas.",
+        proj_1_title: "Portal Kampus Pintar",
+        proj_1_desc: "Platform manajemen akademik untuk mahasiswa Informatika, mendukung pendaftaran nilai instan, jadwal, dan basis data mahasiswa aktif.",
+        proj_2_title: "Mesin E-Sertifikat",
+        proj_2_desc: "Alur pembuatan otomatis sertifikat PDF dari rekaman pendaftaran webinar, memproses ribuan data dalam hitungan detik.",
+        proj_3_title: "Dasbor AgroTech",
+        proj_3_desc: "Antarmuka visualisasi IoT pertanian real-time yang dirancang untuk melacak dan memetakan kelembapan tanah, suhu sekitar, dan status pompa air.",
         projects_footer: "Ingin membangun proyek kustom? Hubungi saya",
         contact_badge: "Hubungi saya",
-        contact_title: "Mari Berkreasi Bersama",
-        contact_subtitle: "Kirimkan detail proyek Anda di bawah ini. Saya biasanya merespons penawaran aktif dalam waktu satu hari kerja.",
-        form_label_name: "Nama",
-        form_label_email: "Email",
-        form_label_message: "Pesan Anda",
-        form_placeholder_message: "Ceritakan tentang kebutuhan produk Anda...",
-        form_btn_submit: "Kirim Pertanyaan",
+        contact_title: "Mari Berkolaborasi",
+        contact_desc: "Kirimkan detail proyek Anda di bawah ini. Saya biasanya menanggapi tawaran proyek aktif dalam waktu satu hari kerja.",
+        contact_label_name: "Nama",
+        contact_label_email: "Email",
+        contact_label_message: "Pesan Anda",
+        contact_placeholder_name: "Alex Carter",
+        contact_placeholder_email: "alex@nexus.com",
+        contact_placeholder_msg: "Ceritakan tentang kebutuhan produk Anda...",
+        contact_btn_send: "Kirim Pesan",
         toast_title: "Pesan Terkirim!",
-        toast_body: "Alex akan segera meninjau info proyek Anda."
+        toast_desc: "Zidan akan segera meninjau informasi proyek Anda."
       },
       zh: {
         nav_home: "首页",
-        nav_about: "关于我",
+        nav_about: "关于",
         nav_projects: "项目",
-        nav_contact: "联系方式",
-        btn_hire: "雇佣我",
-        hero_badge: "全栈架构师",
-        hero_title_1: "工程化高",
+        nav_contact: "联系",
+        nav_hire: "雇佣我",
+        hero_badge: "全栈开发人员",
+        hero_title_1: "构建高",
         hero_title_2: "性能网页系统",
-        hero_desc: "我致力于打造视觉优美、运行迅速且具备高扩展性的架构。将创意视觉转化为稳健且像素级完美的逻辑。",
-        hero_btn_portfolio: "探索作品集",
+        hero_desc: "专注于连接创意设计与软件工程。我致力于开发美观的数字化界面，同时确保底层的系统架构快速、坚韧且易于扩展。",
+        hero_btn_explore: "浏览作品集",
         hero_btn_journey: "阅读我的历程",
-        terminal_focus: "交互式性能调优",
-        terminal_comment: "// 正在启动核心动画...",
-        about_status: "活跃中",
+        hero_terminal_focus: "互动式高效性能",
+        hero_terminal_comment: "// 正在启动核心动画...",
+        about_badge: "活跃",
         about_title_1: "连接艺术与",
-        about_title_2: "复杂系统工程",
-        about_desc: "我是 Alex Rivera。在过去的五年里，我使用自定义 WebGL 模型、精确的 CSS 系统和高保真运行时性能工具构建了流畅的数字界面。我的重点是编写能够提供快速结果的整洁代码库结构。",
-        stats_years: "编程年限",
-        stats_clients: "服务客户",
-        stats_satisfaction: "满意度",
-        about_domain: "专业技术领域",
-        projects_badge: "作品集",
-        projects_title: "精选系统",
-        projects_subtitle: "每个项目都经过严格的代码审计流程，以确保绝对的速度与易扩展性。",
-        proj1_title: "CloudOps 遥测系统",
-        proj1_desc: "实时性能检测平台，高效追踪每日超过 500 万次事件流。",
-        proj2_title: "Nexus 引擎",
-        proj2_desc: "自主式网页爬虫，为深度数据分析管道提供大规模数据提取支持。",
-        proj3_title: "Studio Motion",
-        proj3_desc: "利用自定义动画定时器和坐标精确绘制的设计工作室核心系统。",
-        projects_footer: "想要定制开发项目？与我联系",
+        about_title_2: "复杂工程技术",
+        about_desc: "你好，我是 Muhammad Zidan Al-Ghifari，就读于玛琅穆罕默德迪亚大学信息技术工程专业。我擅长开发软件解决方案，将逻辑数据库与以用户为中心的互动数字美学完美结合。",
+        about_stat_years_title: "2年以上",
+        about_stat_years_label: "编程经验",
+        about_stat_projects_title: "15个以上",
+        about_stat_projects_label: "已建项目",
+        about_stat_commit_title: "100%",
+        about_stat_commit_label: "全心投入",
+        about_domains_title: "专业领域",
+        about_dom_1: "TypeScript 和 JavaScript",
+        about_dom_2: "React 和 Next.js",
+        about_dom_3: "MySQL 和 Node.js API 设计",
+        about_dom_4: "Tailwind 响应式设计架构",
+        projects_badge: "我的作品",
+        projects_title: "精选系统项目",
+        projects_desc: "每个平台都经过严格的架构审查，以确保运行速度、优雅的数据流和无限的扩展能力。",
+        proj_1_title: "智能校园门户",
+        proj_1_desc: "专为信息学学生打造的学术管理平台，支持即时成绩注册、日程表以及活跃学生数据库管理。",
+        proj_2_title: "电子证书生成引擎",
+        proj_2_desc: "自动生成流水线，可根据网络研讨会注册记录创建 PDF 证书，在数秒内处理数千条记录。",
+        proj_3_title: "农业科技仪表盘",
+        proj_3_desc: "实时农业物联网可视化界面，旨在跟踪并以图表展示土壤湿度、环境温度和水泵运行状态。",
+        projects_footer: "想要定制开发项目？联系我",
         contact_badge: "取得联系",
-        contact_title: "携手共创未来",
-        contact_subtitle: "请在下方填写您的项目详细需求，我通常会在一个工作日内评估回复。",
-        form_label_name: "姓名",
-        form_label_email: "电子邮件",
-        form_label_message: "您的留言",
-        form_placeholder_message: "请在这里详细描述您的产品或项目需求...",
-        form_btn_submit: "发送咨询",
-        toast_title: "消息已发送！",
-        toast_body: "Alex 将很快审查您的项目信息。"
+        contact_title: "让我们携手创造",
+        contact_desc: "请在下方留下您的项目详情。我通常会在一个工作日内回复您的项目提案。",
+        contact_label_name: "姓名",
+        contact_label_email: "电子邮件",
+        contact_label_message: "您的留言",
+        contact_placeholder_name: "亚历克斯·卡特",
+        contact_placeholder_email: "alex@nexus.com",
+        contact_placeholder_msg: "请告诉我您的产品需求...",
+        contact_btn_send: "发送咨询",
+        toast_title: "信息已成功发送！",
+        toast_desc: "Zidan 将很快审查您的项目信息。"
       }
     };
+  </script>
+
+  <script>
+    let currentIndex = 0;
+    const totalSections = 4;
+    let isAnimating = false;
+
+    const sections = document.querySelectorAll('.slide-item');
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const mobileNavButtons = document.querySelectorAll('.mobile-nav-btn');
+    const toastNotification = document.getElementById('toast-notification');
+    const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+    const menuToggleBtn = document.getElementById('menu-toggle-btn');
+    const menuIcon = document.getElementById('menu-icon');
+
+    // Language switcher DOM elements
+    const langBtn = document.getElementById('lang-btn');
+    const langDropdownMenu = document.getElementById('lang-dropdown-menu');
+    const currentLangLabel = document.getElementById('current-lang-label');
+    const mobileLangTabs = document.querySelectorAll('.mobile-lang-tab');
+
+    // Initialize current language state from local storage or fallback to EN
+    let currentLang = localStorage.getItem('portfolio_lang') || 'en';
 
     /**
-     * Updates language translations with smooth sliding fade animation
+     * Updates and applies the chosen language across the website
      */
-    function changeLanguage(langCode) {
-      if (currentLang === langCode) return;
-      currentLang = langCode;
+    function setLanguage(lang) {
+      if (!translations[lang]) return;
+      currentLang = lang;
+      localStorage.setItem('portfolio_lang', lang);
 
-      // Animate fade out & slide up of translating elements
-      anime({
-        targets: '[data-i18n]',
-        opacity: [1, 0],
-        translateY: [0, -12],
-        duration: 200,
-        easing: 'easeInQuad',
-        complete: () => {
-          // Perform structural key translation updates
-          document.querySelectorAll('[data-i18n]').forEach(el => {
-            const key = el.getAttribute('data-i18n');
-            if (translations[langCode] && translations[langCode][key]) {
-              if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-                el.placeholder = translations[langCode][key];
-              } else {
-                el.innerHTML = translations[langCode][key];
-              }
-            }
-          });
+      // Translate DOM text components
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
 
-          // Stagger animate back in with pop reveal style
+      // Translate placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (translations[lang][key]) {
+          el.setAttribute('placeholder', translations[lang][key]);
+        }
+      });
+
+      // Special handling for pre/code terminal block
+      const terminalFocus = document.getElementById('terminal-focus');
+      const terminalComment = document.getElementById('terminal-comment');
+      if (terminalFocus) terminalFocus.textContent = `"${translations[lang].hero_terminal_focus}"`;
+      if (terminalComment) terminalComment.textContent = translations[lang].hero_terminal_comment;
+
+      // Update Header Dropdown UI indicator
+      if (currentLangLabel) currentLangLabel.textContent = lang.toUpperCase();
+
+      // Highlight active language selection on mobile overlay
+      mobileLangTabs.forEach(tab => {
+        if (tab.textContent.toLowerCase() === lang) {
+          tab.classList.add('border-brand-primary', 'text-brand-primary', 'bg-brand-primary/10');
+          tab.classList.remove('border-slate-800', 'text-slate-400');
+        } else {
+          tab.classList.remove('border-brand-primary', 'text-brand-primary', 'bg-brand-primary/10');
+          tab.classList.add('border-slate-800', 'text-slate-400');
+        }
+      });
+
+      // Close dropdown smoothly
+      if (langDropdownMenu) langDropdownMenu.classList.add('hidden');
+    }
+
+    // Toggle Dropdown Panel on Button Click
+    if (langBtn && langDropdownMenu) {
+      langBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = langDropdownMenu.classList.contains('hidden');
+        if (isHidden) {
+          langDropdownMenu.classList.remove('hidden');
           anime({
-            targets: '[data-i18n]',
+            targets: langDropdownMenu,
             opacity: [0, 1],
-            translateY: [12, 0],
-            duration: 350,
-            easing: 'easeOutBack'
+            scale: [0.95, 1],
+            translateY: [-5, 0],
+            duration: 250,
+            easing: 'easeOutQuad'
           });
-
-          // Sync floating switch dynamic button state styles
-          document.querySelectorAll('.lang-btn').forEach(btn => {
-            if (btn.getAttribute('data-lang') === langCode) {
-              btn.classList.add('bg-brand-primary/20', 'text-brand-primary', 'border-brand-primary/30');
-              btn.classList.remove('text-slate-400', 'border-transparent', 'hover:text-white');
-            } else {
-              btn.classList.remove('bg-brand-primary/20', 'text-brand-primary', 'border-brand-primary/30');
-              btn.classList.add('text-slate-400', 'border-transparent', 'hover:text-white');
-            }
-          });
+        } else {
+          langDropdownMenu.classList.add('hidden');
         }
       });
     }
+
+    // Dismiss dropdown when clicking elsewhere
+    document.addEventListener('click', (e) => {
+      if (langDropdownMenu && !e.target.closest('#lang-switcher-wrapper')) {
+        langDropdownMenu.classList.add('hidden');
+      }
+    });
 
     /**
      * Initializes structural slide elements immediately at startup
@@ -607,7 +729,7 @@ developer.initializeSystems();</pre>
     }
 
     /**
-     * Navigates to a specific slide index using smooth directional pop transitions
+     * Navigates to a specific slide index using smooth POP transitions
      */
     function navigateTo(index) {
       if (index < 0 || index >= totalSections || isAnimating || index === currentIndex) return;
@@ -635,7 +757,7 @@ developer.initializeSystems();</pre>
         item.style.transform = 'scale(0.85)';
       });
 
-      // Construct high-fidelity, directional depth-based elastic POP transitions
+      // Construct dynamic elastic pop bounce transition
       const leaveScale = isForward ? 1.08 : 0.92;
       const enterScale = isForward ? 0.92 : 1.08;
 
@@ -652,7 +774,7 @@ developer.initializeSystems();</pre>
         opacity: [0, 1],
         scale: [enterScale, 1],
         duration: 900,
-        easing: 'cubicBezier(0.34, 1.56, 0.64, 1)', // Smooth dynamic elastic pop bounce
+        easing: 'cubicBezier(0.34, 1.56, 0.64, 1)',
         complete: () => {
           prevSlide.style.visibility = 'hidden';
           prevSlide.style.opacity = '0';
@@ -713,16 +835,22 @@ developer.initializeSystems();</pre>
     }
 
     /**
-     * Synchronizes dot indicators, buttons, and headers
+     * Synchronizes indicators, buttons, and headers across screens
      */
     function syncIndicators(activeIndex) {
-      // 1. Format numerical indicator if elements exist
-      if (indicatorText) {
-        indicatorText.innerText = `0${activeIndex + 1} / 0${totalSections}`;
-      }
-
-      // 2. Sync header buttons
+      // 1. Sync header desktop buttons
       navButtons.forEach((btn, i) => {
+        if (i === activeIndex) {
+          btn.classList.add('text-brand-primary');
+          btn.classList.remove('text-slate-400');
+        } else {
+          btn.classList.remove('text-brand-primary');
+          btn.classList.add('text-slate-400');
+        }
+      });
+
+      // 2. Sync mobile nav buttons
+      mobileNavButtons.forEach((btn, i) => {
         if (i === activeIndex) {
           btn.classList.add('text-brand-primary');
           btn.classList.remove('text-slate-400');
@@ -733,7 +861,42 @@ developer.initializeSystems();</pre>
       });
     }
 
-    // --- GESTURE & PERIPHERAL LISTENER ENGINES ---
+    /**
+     * Stateful toggle of the mobile drawer overlay menu
+     */
+    function toggleMobileMenu() {
+      const isClosed = mobileMenuOverlay.classList.contains('hidden');
+      if (isClosed) {
+        mobileMenuOverlay.classList.remove('hidden');
+        mobileMenuOverlay.classList.add('flex');
+        menuIcon.classList.remove('fa-bars');
+        menuIcon.classList.add('fa-xmark');
+        
+        anime({
+          targets: mobileMenuOverlay,
+          opacity: [0, 1],
+          translateY: [-20, 0],
+          duration: 350,
+          easing: 'easeOutQuad'
+        });
+      } else {
+        anime({
+          targets: mobileMenuOverlay,
+          opacity: [1, 0],
+          translateY: [0, -20],
+          duration: 300,
+          easing: 'easeInQuad',
+          complete: () => {
+            mobileMenuOverlay.classList.remove('flex');
+            mobileMenuOverlay.classList.add('hidden');
+            menuIcon.classList.remove('fa-xmark');
+            menuIcon.classList.add('fa-bars');
+          }
+        });
+      }
+    }
+
+    menuToggleBtn.addEventListener('click', toggleMobileMenu);
 
     // High performance mouse wheel slide changer
     let wheelCooldownTimer = null;
@@ -744,6 +907,20 @@ developer.initializeSystems();</pre>
       // Filter micro-scrolling events typical of trackpad movements
       if (Math.abs(e.deltaY) < 30) return;
 
+      // Check if user is scrolling inside a responsive scrollable container
+      const activeSlide = sections[currentIndex];
+      const scrollable = e.target.closest('.scrollable-content');
+      
+      if (scrollable) {
+        const isScrollingDown = e.deltaY > 0;
+        const isAtBottom = scrollable.scrollHeight - scrollable.scrollTop <= scrollable.clientHeight + 2;
+        const isAtTop = scrollable.scrollTop === 0;
+
+        // If not at extremes, permit normal container scroll
+        if (isScrollingDown && !isAtBottom) return;
+        if (!isScrollingDown && !isAtTop) return;
+      }
+
       if (wheelCooldownTimer) clearTimeout(wheelCooldownTimer);
 
       wheelCooldownTimer = setTimeout(() => {
@@ -752,7 +929,7 @@ developer.initializeSystems();</pre>
         } else {
           navigatePrev();
         }
-      }, 50); // Compact debounce for rapid mouse input
+      }, 60); // Compact debounce for rapid input
     }, { passive: false });
 
     // Touch swiping tracking for smartphones and touch displays
@@ -766,7 +943,18 @@ developer.initializeSystems();</pre>
       const touchEndY = e.touches[0].clientY;
       const swipeDistance = touchStartY - touchEndY;
 
-      // Prevent normal elastic page bounces
+      // Check if swiping inside a scrollable content box
+      const scrollable = e.target.closest('.scrollable-content');
+      if (scrollable) {
+        const isScrollingDown = swipeDistance > 0;
+        const isAtBottom = scrollable.scrollHeight - scrollable.scrollTop <= scrollable.clientHeight + 2;
+        const isAtTop = scrollable.scrollTop === 0;
+
+        if (isScrollingDown && !isAtBottom) return;
+        if (!isScrollingDown && !isAtTop) return;
+      }
+
+      // Prevent normal elastic viewport bounces on mobile devices
       if (e.cancelable) e.preventDefault();
 
       if (Math.abs(swipeDistance) > 60) {
@@ -794,6 +982,8 @@ developer.initializeSystems();</pre>
 
     // Run setup immediately on window loaded
     window.onload = function() {
+      // Set default configured language
+      setLanguage(currentLang);
       initSlides();
     };
 
@@ -804,7 +994,7 @@ developer.initializeSystems();</pre>
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      // Trigger custom success notification popup (No alert bypass)
+      // Trigger custom success notification popup (No alert bypass layout constraint)
       toastNotification.classList.remove('translate-y-[-150%]', 'opacity-0', 'pointer-events-none');
       toastNotification.classList.add('translate-y-0', 'opacity-100');
 
