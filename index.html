@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full overflow-hidden select-none">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Rivera | Dynamic Portfolio Deck</title>
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Anime.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Tailwind custom configurations -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              primary: '#10b981', // Emerald 500
+              secondary: '#6366f1', // Indigo 500
+              accent: '#f59e0b', // Amber 500
+              dark: '#070a13',
+              slate: '#1e293b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Prevent any manual scrolling to keep presentation locks absolute */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    html, body {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      overflow: hidden;
+      touch-action: none;
+    }
+    
+    /* Canva-style slide boundaries inside presentation viewports */
+    .slide-deck-container {
+      perspective: 1200px;
+    }
+
+    /* Subtle grid line patterns inspired by Canva grid design systems */
+    .canva-grid {
+      background-size: 50px 50px;
+      background-image: linear-gradient(to right, rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-100 h-full relative font-sans antialiased overflow-hidden canva-grid">
+
+  <!-- Header / Nav Layout -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-brand-dark/75 backdrop-blur-md border-b border-slate-800/40">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo(0)">
+        <span class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-secondary flex items-center justify-center font-bold text-white tracking-widest text-lg shadow-lg shadow-brand-primary/20">AR</span>
+        <span class="text-sm font-semibold tracking-widest uppercase hidden sm:block">ALEX RIVERA</span>
+      </div>
+      
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center space-x-8 text-xs font-semibold tracking-widest uppercase text-slate-400">
+        <button onclick="navigateTo(0)" class="nav-btn text-brand-primary hover:text-white transition-colors duration-300 py-2" data-i18n="nav_home">Home</button>
+        <button onclick="navigateTo(1)" class="nav-btn hover:text-white transition-colors duration-300 py-2" data-i18n="nav_about">About</button>
+        <button onclick="navigateTo(2)" class="nav-btn hover:text-white transition-colors duration-300 py-2" data-i18n="nav_projects">Projects</button>
+        <button onclick="navigateTo(3)" class="nav-btn hover:text-white transition-colors duration-300 py-2" data-i18n="nav_contact">Contact</button>
+      </nav>
+
+      <!-- Action Button -->
+      <button onclick="navigateTo(3)" class="bg-slate-900 hover:bg-slate-850 text-brand-primary text-xs font-bold tracking-wider uppercase border border-slate-800 hover:border-brand-primary/50 px-5 py-2.5 rounded-xl transition-all duration-300 hover:shadow-md hover:shadow-brand-primary/10" data-i18n="btn_hire">
+        Hire Me
+      </button>
+    </div>
+  </header>
+
+  <!-- Master Deck Container -->
+  <main class="slide-deck-container relative h-full w-full z-10 overflow-hidden">
+
+    <!-- SLIDE 1: HERO / HOME SECTION -->
+    <section class="slide-item absolute inset-0 w-full h-full flex items-center justify-center px-6 md:px-12 opacity-100 z-10" style="visibility: visible;">
+      <div class="max-w-7xl w-full grid lg:grid-cols-12 gap-8 items-center pt-16">
+        
+        <!-- Text details -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="reveal-up inline-flex items-center space-x-2.5 bg-brand-primary/10 border border-brand-primary/20 px-4 py-1.5 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-brand-primary animate-ping"></span>
+            <span class="text-xs font-bold tracking-widest uppercase text-brand-primary" data-i18n="hero_badge">Full-Stack Architect</span>
+          </div>
+          
+          <h1 class="reveal-up text-4xl sm:text-5xl md:text-7xl font-black text-white leading-tight tracking-tight">
+            <span data-i18n="hero_title_1">Engineering High</span> <br class="hidden sm:block">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-teal-400 to-brand-secondary" data-i18n="hero_title_2">Performance Webs</span>
+          </h1>
+          
+          <p class="reveal-up text-slate-400 text-sm md:text-lg max-w-xl mx-auto lg:mx-0 font-light leading-relaxed" data-i18n="hero_desc">
+            I craft visually pristine interfaces synced with fast, scale-ready architectures. Converting creative visions into robust pixel-perfect logic.
+          </p>
+          
+          <div class="reveal-up pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <button onclick="navigateTo(2)" class="w-full sm:w-auto bg-gradient-to-r from-brand-primary to-emerald-500 text-slate-950 font-bold tracking-wide uppercase text-xs px-8 py-4 rounded-2xl shadow-xl shadow-brand-primary/20 hover:opacity-95 transition-all duration-300 transform hover:-translate-y-0.5">
+              <span data-i18n="hero_btn_portfolio">Explore Portfolio</span> <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+            </button>
+            <button onclick="navigateTo(1)" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs font-bold tracking-wide uppercase px-8 py-4 rounded-2xl transition-all duration-300" data-i18n="hero_btn_journey">
+              Read My Journey
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Visual Presentation Card -->
+        <div class="lg:col-span-5 hidden lg:flex justify-center relative">
+          <div class="reveal-scale w-80 h-80 rounded-full bg-gradient-to-tr from-brand-primary/10 to-brand-secondary/10 absolute blur-3xl"></div>
+          <div class="reveal-scale relative border border-slate-800 p-8 rounded-3xl bg-slate-900/40 backdrop-blur-sm max-w-md w-full shadow-2xl">
+            <!-- Terminal style interface -->
+            <div class="flex items-center space-x-2 mb-6">
+              <span class="w-3 h-3 rounded-full bg-red-500"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+              <span class="w-3 h-3 rounded-full bg-green-500"></span>
+            </div>
+            <pre class="font-mono text-xs text-slate-400 leading-relaxed overflow-x-auto">
+<span class="text-brand-secondary">const</span> developer = {
+  name: <span class="text-brand-primary">"Alex Rivera"</span>,
+  stack: [<span class="text-teal-400">"React"</span>, <span class="text-teal-400">"Node.js"</span>, <span class="text-teal-400">"Rust"</span>],
+  focus: <span class="text-teal-400" data-i18n="terminal_focus">"Interactive Performance"</span>,
+  ready: <span class="text-brand-accent">true</span>
+};
+
+<span class="text-slate-500" data-i18n="terminal_comment">// Booting core animations...</span>
+developer.initializeSystems();</pre>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- SLIDE 2: ABOUT SECTION with Portrait Image -->
+    <section class="slide-item absolute inset-0 w-full h-full flex items-center justify-center px-6 md:px-12 opacity-0 z-0" style="visibility: hidden;">
+      <div class="max-w-7xl w-full grid lg:grid-cols-12 gap-12 items-center pt-10">
+        
+        <!-- Left Column: Portrait Hero Image of Professional -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative group max-w-sm w-full">
+            <!-- Background floating aura block -->
+            <div class="reveal-scale absolute -inset-1.5 bg-gradient-to-r from-brand-primary to-brand-secondary rounded-2xl blur opacity-30 group-hover:opacity-45 transition duration-500"></div>
+            
+            <!-- Main Portrait Frame Container -->
+            <div class="reveal-scale relative bg-slate-950 p-3 rounded-2xl border border-slate-800 overflow-hidden">
+              <img 
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop" 
+                alt="Alex Rivera Portrait" 
+                class="w-full h-[320px] md:h-[400px] object-cover rounded-xl grayscale group-hover:grayscale-0 transition-all duration-700 ease-in-out scale-100 group-hover:scale-[1.03]"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x800/0f172a/10b981?text=Creative+Professional';"
+              />
+              <!-- Embedded Tech Overlay badge -->
+              <div class="absolute bottom-6 left-6 right-6 bg-slate-950/80 backdrop-blur-md border border-slate-800/80 px-4 py-3 rounded-xl flex items-center justify-between">
+                <div>
+                  <h4 class="text-xs font-bold tracking-wider text-white">A. Rivera</h4>
+                  <p class="text-[10px] text-slate-400 mt-0.5">San Francisco, CA</p>
+                </div>
+                <div class="flex items-center space-x-1.5 bg-brand-primary/20 border border-brand-primary/30 px-2.5 py-1 rounded-lg">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-primary animate-pulse"></span>
+                  <span class="text-[10px] font-bold text-brand-primary uppercase tracking-widest" data-i18n="about_status">Active</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Personal Story, Interactive Stats -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <h2 class="reveal-up text-3xl md:text-5xl font-black text-white leading-tight">
+            <span data-i18n="about_title_1">Bridging Art &</span> <span class="text-brand-primary" data-i18n="about_title_2">Complex Engineering</span>
+          </h2>
+          
+          <p class="reveal-up text-slate-400 text-sm md:text-base leading-relaxed" data-i18n="about_desc">
+            I'm Alex Rivera. Over the past five years, I have engineered fluid digital interfaces using custom WebGL models, precise CSS systems, and high-fidelity runtime performance tools. My focus is writing clean codebase structures that deliver fast results.
+          </p>
+
+          <!-- Interactive Dashboard Stats grid -->
+          <div class="reveal-up grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 bg-slate-900/60 border border-slate-800/80 rounded-2xl">
+              <h3 class="text-2xl font-black text-white">5+</h3>
+              <p class="text-[10px] font-mono tracking-widest text-slate-500 uppercase mt-1" data-i18n="stats_years">Years Coding</p>
+            </div>
+            <div class="p-4 bg-slate-900/60 border border-slate-800/80 rounded-2xl">
+              <h3 class="text-2xl font-black text-white">40+</h3>
+              <p class="text-[10px] font-mono tracking-widest text-slate-500 uppercase mt-1" data-i18n="stats_clients">Clients Served</p>
+            </div>
+            <div class="p-4 bg-slate-900/60 border border-slate-800/80 rounded-2xl col-span-2 sm:col-span-1">
+              <h3 class="text-2xl font-black text-brand-primary">100%</h3>
+              <p class="text-[10px] font-mono tracking-widest text-slate-500 uppercase mt-1" data-i18n="stats_satisfaction">Satisfaction</p>
+            </div>
+          </div>
+
+          <!-- Quick interactive skill indicators -->
+          <div class="reveal-up space-y-3 pt-2">
+            <span class="text-[10px] font-mono tracking-widest text-slate-500 uppercase block" data-i18n="about_domain">Expertise Domains</span>
+            <div class="flex flex-wrap justify-center lg:justify-start gap-2">
+              <span class="bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300">TypeScript & ESNext</span>
+              <span class="bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300">React & Next.js</span>
+              <span class="bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300">Tailwind Design Architecture</span>
+              <span class="bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300">WebGL & Animations</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SLIDE 3: PROJECTS GRID SECTION -->
+    <section class="slide-item absolute inset-0 w-full h-full flex items-center justify-center px-6 md:px-12 opacity-0 z-0" style="visibility: hidden;">
+      <div class="max-w-7xl w-full space-y-8 pt-12">
+        
+        <div class="reveal-up text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold text-brand-primary tracking-widest uppercase" data-i18n="projects_badge">My Works</span>
+            <h2 class="text-3xl md:text-5xl font-black text-white mt-1" data-i18n="projects_title">Selected Systems</h2>
+          </div>
+          <p class="text-slate-400 text-xs md:text-sm max-w-sm" data-i18n="projects_subtitle">
+            Each project undergoes strict code audit processes to guarantee speed and ease of scaling.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <!-- Card 1 -->
+          <div class="reveal-scale group bg-slate-900/40 backdrop-blur-sm border border-slate-800 hover:border-brand-primary/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-brand-primary/10 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="w-12 h-12 bg-brand-primary/15 rounded-xl flex items-center justify-center text-brand-primary text-xl mb-6 group-hover:scale-105 transition-transform">
+              <i class="fa-solid fa-cloud-bolt"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="proj1_title">CloudOps Telemetry</h3>
+            <p class="text-slate-400 text-xs leading-relaxed mb-6" data-i18n="proj1_desc">Real-time performance instrumentation tracking over 5 million daily events efficiently.</p>
+            <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-400">
+              <span class="bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">React</span>
+              <span class="bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">Tailwind</span>
+              <span class="bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">WebSockets</span>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="reveal-scale group bg-slate-900/40 backdrop-blur-sm border border-slate-800 hover:border-brand-secondary/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-brand-secondary/10 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="w-12 h-12 bg-brand-secondary/15 rounded-xl flex items-center justify-center text-brand-secondary text-xl mb-6 group-hover:scale-105 transition-transform">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="proj2_title">Nexus Engine</h3>
+            <p class="text-slate-400 text-xs leading-relaxed mb-6" data-i18n="proj2_desc">Autonomous web scraper feeding analytical pipelines optimized for large data dumps.</p>
+            <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-400">
+              <span class="bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">Node.js</span>
+              <span class="bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">TypeScript</span>
+              <span class="bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">MongoDB</span>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="reveal-scale group bg-slate-900/40 backdrop-blur-sm border border-slate-800 hover:border-brand-primary/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden md:col-span-2 lg:col-span-1">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-brand-primary/10 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="w-12 h-12 bg-brand-primary/15 rounded-xl flex items-center justify-center text-brand-primary text-xl mb-6 group-hover:scale-105 transition-transform">
+              <i class="fa-solid fa-vector-square"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="proj3_title">Studio Motion</h3>
+            <p class="text-slate-400 text-xs leading-relaxed mb-6" data-i18n="proj3_desc">Design studio system leveraging custom animation timers and coordinate plotting.</p>
+            <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-400">
+              <span class="bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">Vue 3</span>
+              <span class="bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">AnimeJS</span>
+              <span class="bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">CSS Grid</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="reveal-up text-center pt-4">
+          <button onclick="navigateTo(3)" class="inline-flex items-center space-x-2 text-xs font-bold tracking-widest uppercase text-brand-primary hover:text-white transition-colors duration-300">
+            <span data-i18n="projects_footer">Want custom projects built? Get in touch</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SLIDE 4: CONTACT / INQUIRY SECTION -->
+    <section class="slide-item absolute inset-0 w-full h-full flex items-center justify-center px-6 md:px-12 opacity-0 z-0" style="visibility: hidden;">
+      <div class="max-w-xl w-full space-y-8 pt-10">
+        
+        <div class="reveal-up text-center space-y-2">
+          <span class="text-xs font-bold text-brand-primary tracking-widest uppercase" data-i18n="contact_badge">Get in touch</span>
+          <h2 class="text-3xl md:text-5xl font-black text-white" data-i18n="contact_title">Let's Create Together</h2>
+          <p class="text-slate-400 text-xs md:text-sm max-w-sm mx-auto" data-i18n="contact_subtitle">
+            Drop your project details below. I typically respond to active project pitches within one business day.
+          </p>
+        </div>
+
+        <!-- Fully validated contact structure -->
+        <form id="contact-form" class="reveal-scale space-y-4 text-left">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="form_label_name">Name</label>
+              <input 
+                type="text" 
+                id="name" 
+                required 
+                class="w-full bg-slate-950/80 border border-slate-800 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary rounded-xl px-4 py-3 text-xs text-slate-200 placeholder-slate-700 outline-none transition-colors" 
+                placeholder="Alex Carter"
+              >
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="form_label_email">Email</label>
+              <input 
+                type="type" 
+                id="email" 
+                required 
+                class="w-full bg-slate-950/80 border border-slate-800 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary rounded-xl px-4 py-3 text-xs text-slate-200 placeholder-slate-700 outline-none transition-colors" 
+                placeholder="alex@nexus.com"
+              >
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="form_label_message">Your Message</label>
+            <textarea 
+              id="message" 
+              required 
+              rows="4" 
+              class="w-full bg-slate-950/80 border border-slate-800 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary rounded-xl px-4 py-3 text-xs text-slate-200 placeholder-slate-700 outline-none transition-colors resize-none" 
+              placeholder="Tell me about your product requirements..."
+              data-i18n="form_placeholder_message"
+            ></textarea>
+          </div>
+
+          <button 
+            type="submit" 
+            class="w-full bg-gradient-to-r from-brand-primary to-emerald-500 text-slate-950 font-black py-4 rounded-xl shadow-lg shadow-brand-primary/10 hover:opacity-95 transition-opacity text-xs tracking-wider uppercase"
+          >
+            <span data-i18n="form_btn_submit">Send Inquiry</span> <i class="fa-solid fa-paper-plane ml-2 text-[10px]"></i>
+          </button>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Premium Language Switcher (Pill Style) -->
+  <div class="fixed bottom-6 right-6 z-50 bg-slate-900/85 backdrop-blur-md border border-slate-800/80 px-2.5 py-2 rounded-2xl flex items-center space-x-1 shadow-2xl shadow-brand-primary/5">
+    <button onclick="changeLanguage('id')" data-lang="id" class="lang-btn px-3 py-1.5 text-[11px] font-bold tracking-wider rounded-xl border border-transparent transition-all duration-300 text-slate-400 hover:text-white">
+      ID
+    </button>
+    <button onclick="changeLanguage('en')" data-lang="en" class="lang-btn px-3 py-1.5 text-[11px] font-bold tracking-wider rounded-xl border border-brand-primary/30 bg-brand-primary/20 text-brand-primary transition-all duration-300">
+      EN
+    </button>
+    <button onclick="changeLanguage('zh')" data-lang="zh" class="lang-btn px-3 py-1.5 text-[11px] font-bold tracking-wider rounded-xl border border-transparent transition-all duration-300 text-slate-400 hover:text-white">
+      中文
+    </button>
+  </div>
+
+  <!-- Floating Toast Notification Feedback (Eliminates Browser Alerts) -->
+  <div 
+    id="toast-notification" 
+    class="fixed top-6 right-6 z-[9999] bg-slate-900 border border-brand-primary p-4 rounded-xl shadow-2xl flex items-center space-x-3 transform translate-y-[-150%] opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <div class="w-8 h-8 rounded-full bg-brand-primary/15 flex items-center justify-center text-brand-primary">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+    <div>
+      <h5 class="text-xs font-bold text-white" data-i18n="toast_title">Message Dispatched!</h5>
+      <p class="text-[10px] text-slate-400 mt-0.5" data-i18n="toast_body">Alex will review your project info shortly.</p>
+    </div>
+  </div>
+
+  <script>
+    let currentIndex = 0;
+    const totalSections = 4;
+    let isAnimating = false;
+    let currentLang = 'en';
+
+    const sections = document.querySelectorAll('.slide-item');
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const toastNotification = document.getElementById('toast-notification');
+    const indicatorText = document.getElementById('slide-index-indicator');
+
+    const translations = {
+      en: {
+        nav_home: "Home",
+        nav_about: "About",
+        nav_projects: "Projects",
+        nav_contact: "Contact",
+        btn_hire: "Hire Me",
+        hero_badge: "Full-Stack Architect",
+        hero_title_1: "Engineering High",
+        hero_title_2: "Performance Webs",
+        hero_desc: "I craft visually pristine interfaces synced with fast, scale-ready architectures. Converting creative visions into robust pixel-perfect logic.",
+        hero_btn_portfolio: "Explore Portfolio",
+        hero_btn_journey: "Read My Journey",
+        terminal_focus: "Interactive Performance",
+        terminal_comment: "// Booting core animations...",
+        about_status: "Active",
+        about_title_1: "Bridging Art &",
+        about_title_2: "Complex Engineering",
+        about_desc: "I'm Alex Rivera. Over the past five years, I have engineered fluid digital interfaces using custom WebGL models, precise CSS systems, and high-fidelity runtime performance tools. My focus is writing clean codebase structures that deliver fast results.",
+        stats_years: "Years Coding",
+        stats_clients: "Clients Served",
+        stats_satisfaction: "Satisfaction",
+        about_domain: "Expertise Domains",
+        projects_badge: "My Works",
+        projects_title: "Selected Systems",
+        projects_subtitle: "Each project undergoes strict code audit processes to guarantee speed and ease of scaling.",
+        proj1_title: "CloudOps Telemetry",
+        proj1_desc: "Real-time performance instrumentation tracking over 5 million daily events efficiently.",
+        proj2_title: "Nexus Engine",
+        proj2_desc: "Autonomous web scraper feeding analytical pipelines optimized for large data dumps.",
+        proj3_title: "Studio Motion",
+        proj3_desc: "Design studio system leveraging custom animation timers and coordinate plotting.",
+        projects_footer: "Want custom projects built? Get in touch",
+        contact_badge: "Get in touch",
+        contact_title: "Let's Create Together",
+        contact_subtitle: "Drop your project details below. I typically respond to active project pitches within one business day.",
+        form_label_name: "Name",
+        form_label_email: "Email",
+        form_label_message: "Your Message",
+        form_placeholder_message: "Tell me about your product requirements...",
+        form_btn_submit: "Send Inquiry",
+        toast_title: "Message Dispatched!",
+        toast_body: "Alex will review your project info shortly."
+      },
+      id: {
+        nav_home: "Beranda",
+        nav_about: "Tentang",
+        nav_projects: "Proyek",
+        nav_contact: "Kontak",
+        btn_hire: "Hubungi Saya",
+        hero_badge: "Arsitek Full-Stack",
+        hero_title_1: "Membangun Web",
+        hero_title_2: "Berkinerja Tinggi",
+        hero_desc: "Saya merancang antarmuka visual murni yang terintegrasi dengan arsitektur cepat dan siap pakai. Mengubah visi kreatif menjadi logika pixel-perfect yang tangguh.",
+        hero_btn_portfolio: "Jelajahi Portofolio",
+        hero_btn_journey: "Baca Perjalanan Saya",
+        terminal_focus: "Performa Interaktif",
+        terminal_comment: "// Memulai animasi inti...",
+        about_status: "Aktif",
+        about_title_1: "Menjembatani Seni &",
+        about_title_2: "Rekayasa Kompleks",
+        about_desc: "Saya Alex Rivera. Selama lima tahun terakhir, saya telah merancang antarmuka digital yang fleksibel menggunakan model WebGL kustom, sistem CSS yang presisi, dan instrumen performa runtime fidelitas tinggi. Fokus saya adalah menulis struktur kode yang bersih untuk hasil yang cepat.",
+        stats_years: "Tahun Coding",
+        stats_clients: "Klien Terlayani",
+        stats_satisfaction: "Kepuasan Klien",
+        about_domain: "Domain Keahlian",
+        projects_badge: "Karya Saya",
+        projects_title: "Sistem Terpilih",
+        projects_subtitle: "Setiap proyek melewati audit kode yang ketat untuk menjamin kecepatan tinggi dan kemudahan pengembangan.",
+        proj1_title: "Telemetri CloudOps",
+        proj1_desc: "Instrumentasi kinerja real-time melacak lebih dari 5 juta metrik harian secara efisien.",
+        proj2_title: "Mesin Nexus",
+        proj2_desc: "Pengeruk web otonom yang menyuplai pipeline analitis yang optimal untuk tumpukan data besar.",
+        proj3_title: "Studio Motion",
+        proj3_desc: "Sistem studio desain yang memanfaatkan pengatur waktu animasi khusus dan plotting koordinat.",
+        projects_footer: "Ingin membangun proyek kustom? Hubungi saya",
+        contact_badge: "Hubungi saya",
+        contact_title: "Mari Berkreasi Bersama",
+        contact_subtitle: "Kirimkan detail proyek Anda di bawah ini. Saya biasanya merespons penawaran aktif dalam waktu satu hari kerja.",
+        form_label_name: "Nama",
+        form_label_email: "Email",
+        form_label_message: "Pesan Anda",
+        form_placeholder_message: "Ceritakan tentang kebutuhan produk Anda...",
+        form_btn_submit: "Kirim Pertanyaan",
+        toast_title: "Pesan Terkirim!",
+        toast_body: "Alex akan segera meninjau info proyek Anda."
+      },
+      zh: {
+        nav_home: "首页",
+        nav_about: "关于我",
+        nav_projects: "项目",
+        nav_contact: "联系方式",
+        btn_hire: "雇佣我",
+        hero_badge: "全栈架构师",
+        hero_title_1: "工程化高",
+        hero_title_2: "性能网页系统",
+        hero_desc: "我致力于打造视觉优美、运行迅速且具备高扩展性的架构。将创意视觉转化为稳健且像素级完美的逻辑。",
+        hero_btn_portfolio: "探索作品集",
+        hero_btn_journey: "阅读我的历程",
+        terminal_focus: "交互式性能调优",
+        terminal_comment: "// 正在启动核心动画...",
+        about_status: "活跃中",
+        about_title_1: "连接艺术与",
+        about_title_2: "复杂系统工程",
+        about_desc: "我是 Alex Rivera。在过去的五年里，我使用自定义 WebGL 模型、精确的 CSS 系统和高保真运行时性能工具构建了流畅的数字界面。我的重点是编写能够提供快速结果的整洁代码库结构。",
+        stats_years: "编程年限",
+        stats_clients: "服务客户",
+        stats_satisfaction: "满意度",
+        about_domain: "专业技术领域",
+        projects_badge: "作品集",
+        projects_title: "精选系统",
+        projects_subtitle: "每个项目都经过严格的代码审计流程，以确保绝对的速度与易扩展性。",
+        proj1_title: "CloudOps 遥测系统",
+        proj1_desc: "实时性能检测平台，高效追踪每日超过 500 万次事件流。",
+        proj2_title: "Nexus 引擎",
+        proj2_desc: "自主式网页爬虫，为深度数据分析管道提供大规模数据提取支持。",
+        proj3_title: "Studio Motion",
+        proj3_desc: "利用自定义动画定时器和坐标精确绘制的设计工作室核心系统。",
+        projects_footer: "想要定制开发项目？与我联系",
+        contact_badge: "取得联系",
+        contact_title: "携手共创未来",
+        contact_subtitle: "请在下方填写您的项目详细需求，我通常会在一个工作日内评估回复。",
+        form_label_name: "姓名",
+        form_label_email: "电子邮件",
+        form_label_message: "您的留言",
+        form_placeholder_message: "请在这里详细描述您的产品或项目需求...",
+        form_btn_submit: "发送咨询",
+        toast_title: "消息已发送！",
+        toast_body: "Alex 将很快审查您的项目信息。"
+      }
+    };
+
+    /**
+     * Updates language translations with smooth sliding fade animation
+     */
+    function changeLanguage(langCode) {
+      if (currentLang === langCode) return;
+      currentLang = langCode;
+
+      // Animate fade out & slide up of translating elements
+      anime({
+        targets: '[data-i18n]',
+        opacity: [1, 0],
+        translateY: [0, -12],
+        duration: 200,
+        easing: 'easeInQuad',
+        complete: () => {
+          // Perform structural key translation updates
+          document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (translations[langCode] && translations[langCode][key]) {
+              if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                el.placeholder = translations[langCode][key];
+              } else {
+                el.innerHTML = translations[langCode][key];
+              }
+            }
+          });
+
+          // Stagger animate back in with pop reveal style
+          anime({
+            targets: '[data-i18n]',
+            opacity: [0, 1],
+            translateY: [12, 0],
+            duration: 350,
+            easing: 'easeOutBack'
+          });
+
+          // Sync floating switch dynamic button state styles
+          document.querySelectorAll('.lang-btn').forEach(btn => {
+            if (btn.getAttribute('data-lang') === langCode) {
+              btn.classList.add('bg-brand-primary/20', 'text-brand-primary', 'border-brand-primary/30');
+              btn.classList.remove('text-slate-400', 'border-transparent', 'hover:text-white');
+            } else {
+              btn.classList.remove('bg-brand-primary/20', 'text-brand-primary', 'border-brand-primary/30');
+              btn.classList.add('text-slate-400', 'border-transparent', 'hover:text-white');
+            }
+          });
+        }
+      });
+    }
+
+    /**
+     * Initializes structural slide elements immediately at startup
+     */
+    function initSlides() {
+      sections.forEach((slide, idx) => {
+        if (idx !== currentIndex) {
+          slide.style.opacity = '0';
+          slide.style.visibility = 'hidden';
+          slide.style.pointerEvents = 'none';
+          slide.style.zIndex = '0';
+        } else {
+          slide.style.opacity = '1';
+          slide.style.visibility = 'visible';
+          slide.style.pointerEvents = 'auto';
+          slide.style.zIndex = '10';
+        }
+        
+        // Ensure inner items on non-active pages start hidden
+        if (idx !== currentIndex) {
+          slide.querySelectorAll('.reveal-up').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(40px)';
+          });
+          slide.querySelectorAll('.reveal-scale').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'scale(0.85)';
+          });
+        }
+      });
+      
+      // Perform initial staggered page build-up on Home Page
+      triggerInnerReveals(sections[currentIndex]);
+    }
+
+    /**
+     * Navigates to a specific slide index using smooth directional pop transitions
+     */
+    function navigateTo(index) {
+      if (index < 0 || index >= totalSections || isAnimating || index === currentIndex) return;
+      isAnimating = true;
+
+      const prevSlide = sections[currentIndex];
+      const nextSlide = sections[index];
+
+      // Determine movement direction (forward vs backward slide)
+      const isForward = index > currentIndex;
+
+      nextSlide.style.visibility = 'visible';
+      nextSlide.style.pointerEvents = 'auto';
+      nextSlide.style.zIndex = '20';
+      prevSlide.style.zIndex = '10';
+      prevSlide.style.pointerEvents = 'none';
+
+      // Reset any nested animations on the target slide
+      nextSlide.querySelectorAll('.reveal-up').forEach(item => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(40px)';
+      });
+      nextSlide.querySelectorAll('.reveal-scale').forEach(item => {
+        item.style.opacity = '0';
+        item.style.transform = 'scale(0.85)';
+      });
+
+      // Construct high-fidelity, directional depth-based elastic POP transitions
+      const leaveScale = isForward ? 1.08 : 0.92;
+      const enterScale = isForward ? 0.92 : 1.08;
+
+      anime({
+        targets: prevSlide,
+        opacity: [1, 0],
+        scale: [1, leaveScale],
+        duration: 650,
+        easing: 'cubicBezier(0.4, 0, 0.2, 1)'
+      });
+
+      anime({
+        targets: nextSlide,
+        opacity: [0, 1],
+        scale: [enterScale, 1],
+        duration: 900,
+        easing: 'cubicBezier(0.34, 1.56, 0.64, 1)', // Smooth dynamic elastic pop bounce
+        complete: () => {
+          prevSlide.style.visibility = 'hidden';
+          prevSlide.style.opacity = '0';
+          prevSlide.style.transform = 'none';
+          
+          currentIndex = index;
+          isAnimating = false;
+        }
+      });
+
+      // Stagger entrance reveals of the inner presentation page assets
+      triggerInnerReveals(nextSlide);
+      syncIndicators(index);
+    }
+
+    /**
+     * Staggers slide internal blocks to align with core canvas animation patterns
+     */
+    function triggerInnerReveals(slideEl) {
+      // 1. Stagger elements rising up
+      anime({
+        targets: slideEl.querySelectorAll('.reveal-up'),
+        opacity: [0, 1],
+        translateY: [40, 0],
+        delay: anime.stagger(120, { start: 250 }),
+        duration: 900,
+        easing: 'cubicBezier(0.16, 1, 0.3, 1)'
+      });
+
+      // 2. Scale up graphical imagery/dashboard layers
+      anime({
+        targets: slideEl.querySelectorAll('.reveal-scale'),
+        opacity: [0, 1],
+        scale: [0.85, 1],
+        delay: 350,
+        duration: 1050,
+        easing: 'cubicBezier(0.16, 1, 0.3, 1)'
+      });
+    }
+
+    /**
+     * Helper controls for forward and reverse transitions
+     */
+    function navigateNext() {
+      if (currentIndex < totalSections - 1) {
+        navigateTo(currentIndex + 1);
+      } else {
+        navigateTo(0); // Cycle back to Home Slide
+      }
+    }
+
+    function navigatePrev() {
+      if (currentIndex > 0) {
+        navigateTo(currentIndex - 1);
+      } else {
+        navigateTo(totalSections - 1); // Cycle back to Contact Slide
+      }
+    }
+
+    /**
+     * Synchronizes dot indicators, buttons, and headers
+     */
+    function syncIndicators(activeIndex) {
+      // 1. Format numerical indicator if elements exist
+      if (indicatorText) {
+        indicatorText.innerText = `0${activeIndex + 1} / 0${totalSections}`;
+      }
+
+      // 2. Sync header buttons
+      navButtons.forEach((btn, i) => {
+        if (i === activeIndex) {
+          btn.classList.add('text-brand-primary');
+          btn.classList.remove('text-slate-400');
+        } else {
+          btn.classList.remove('text-brand-primary');
+          btn.classList.add('text-slate-400');
+        }
+      });
+    }
+
+    // --- GESTURE & PERIPHERAL LISTENER ENGINES ---
+
+    // High performance mouse wheel slide changer
+    let wheelCooldownTimer = null;
+    window.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      if (isAnimating) return;
+
+      // Filter micro-scrolling events typical of trackpad movements
+      if (Math.abs(e.deltaY) < 30) return;
+
+      if (wheelCooldownTimer) clearTimeout(wheelCooldownTimer);
+
+      wheelCooldownTimer = setTimeout(() => {
+        if (e.deltaY > 0) {
+          navigateNext();
+        } else {
+          navigatePrev();
+        }
+      }, 50); // Compact debounce for rapid mouse input
+    }, { passive: false });
+
+    // Touch swiping tracking for smartphones and touch displays
+    let touchStartY = 0;
+    window.addEventListener('touchstart', (e) => {
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (isAnimating) return;
+      const touchEndY = e.touches[0].clientY;
+      const swipeDistance = touchStartY - touchEndY;
+
+      // Prevent normal elastic page bounces
+      if (e.cancelable) e.preventDefault();
+
+      if (Math.abs(swipeDistance) > 60) {
+        if (swipeDistance > 0) {
+          navigateNext(); // Swiped up -> next slide
+        } else {
+          navigatePrev(); // Swiped down -> previous slide
+        }
+      }
+    }, { passive: false });
+
+    // Keyboard support for enhanced accessibility
+    window.addEventListener('keydown', (e) => {
+      if (isAnimating) return;
+      if (["ArrowDown", "ArrowRight", "Space", "PageDown"].includes(e.key)) {
+        if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
+        e.preventDefault();
+        navigateNext();
+      } else if (["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key)) {
+        if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
+        e.preventDefault();
+        navigatePrev();
+      }
+    });
+
+    // Run setup immediately on window loaded
+    window.onload = function() {
+      initSlides();
+    };
+
+    // --- FORM INTERACTIONS AND POPUP FEEDBACK ---
+
+    // Contact Submission handler featuring fully customized toast modal
+    const contactForm = document.getElementById('contact-form');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Trigger custom success notification popup (No alert bypass)
+      toastNotification.classList.remove('translate-y-[-150%]', 'opacity-0', 'pointer-events-none');
+      toastNotification.classList.add('translate-y-0', 'opacity-100');
+
+      contactForm.reset();
+
+      // Automatically hide the notification alert after 4 seconds
+      setTimeout(() => {
+        toastNotification.classList.remove('translate-y-0', 'opacity-100');
+        toastNotification.classList.add('translate-y-[-150%]', 'opacity-0', 'pointer-events-none');
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
